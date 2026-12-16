@@ -1,0 +1,56 @@
+{
+  "lambda_e": 8.0,
+  "evidence_threshold": 0.5,
+  "half_life_s": 1.0,
+  "initial_belief": 0.0,
+  "maximum_derivative_gap_s": 0.06,
+  "minimum_direction_speed_mps": 0.2,
+  "minimum_response_acceleration_mps2": 1e-06,
+  "geometric_prior": {
+    "area_threshold": 1e-06,
+    "epsilon_area": 1e-09,
+    "k_rho": 8.0,
+    "b_rho": -4.0,
+    "prior_min": 0.0,
+    "prior_max": 1.0
+  },
+  "abnormal_evidence": {
+    "brake_threshold": 2.0,
+    "jerk_threshold": 3.0,
+    "lat_threshold": 1.0,
+    "k_brake": 2.0,
+    "k_jerk": 1.5,
+    "k_lat": 2.0,
+    "weight_brake": 1.0,
+    "weight_jerk": 3.0,
+    "weight_lat": 1.0,
+    "sigma_corridor": 8.0,
+    "sigma_boundary": 6.0
+  },
+  "field": {
+    "sigma_reach": 2.0,
+    "sigma_conf": 2.0,
+    "sigma_time": 1.0,
+    "epsilon": 1e-09
+  },
+  "geometry": {
+    "first_station_m": 6.0,
+    "station_spacing_m": 6.0,
+    "crossing_half_length_m": 21.0,
+    "vru_corridor_radius_m": 0.65,
+    "prediction_horizon_s": 3.0,
+    "ego_sweep_dt_s": 0.1,
+    "vru_speed_max_mps": 5.5,
+    "vru_speed_nominal_mps": 3.25,
+    "arrival_ego_speed_floor_mps": 0.2,
+    "grid_resolution_m": 0.5
+  },
+  "initialization_rule": "Fresh zero memory; process legal synthetic visible history in timestamp order",
+  "history_rule": "Only current visible synthetic observations; backwards differences, original0.06s gap rule",
+  "kinematic_rule_source": "Draft leaves s_kin unspecified. Reuse the reproduced398 weighted sigmoid brake/absolute-jerk/lateral scores, with actual measurement dt. Missing acceleration yields zero evidence; missing jerk contributes zero, without renormalizing weights.",
+  "direction_rule_source": "Draft theta is not operationally specified. Use measured acceleration-vector direction as abnormal response, positive cosine with each directed crossing hypothesis; below response-norm tolerance direction evidence is zero. Low-speed proxy <0.2m/s is invalid.",
+  "geometry_rule_source": "Artificial transverse strips of static CAD guide within CAD junction mask; no VRU trajectory or event time used",
+  "lambda_source": "Draft Eq39 defines exponential but gives no numeric lambda_e. Explicitly map existing398 k_lambda=8 to lambda_e=8; not the old bounded piecewise likelihood. This is a documented uncalibrated implementation choice, not an identified paper numeric value.",
+  "field_connection": "Restore Gaussian Eq27-32 and Eq42 for diagnostics. Keep frozen original planner scalar p_hidden, 6m support point and neutral d_los50. Full grid/path-specific field is not directly consumed by the old NLP; no new objective is introduced.",
+  "memory_rule": "Pure 2**(-actual_dt/half_life)*previous_final; max with current Bayes posterior only while effective conflict and risk blind area nonempty. Zero otherwise. No0.85cap, EMA, desaturation or regression toward current prior."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "SIXIAN_OPENLOOP_PLANNING_FROZEN_V1",
+  "parameters": {
+    "occupancy_bin_s": 0.1,
+    "trajectory_step_s": 0.01,
+    "actor_clearance_m": 0.2,
+    "maximum_expansions": 4000,
+    "search_wall_budget_s": 50.0,
+    "cruise_weight": 1.0,
+    "acceleration_weight": 0.05,
+    "lateral_weight": 0.5,
+    "vehicle_position_error_m": 0.1,
+    "vehicle_speed_error_mps": 0.25,
+    "vehicle_lateral_growth_mps": 0.1,
+    "vehicle_maximum_acceleration_mps2": 3.0,
+    "vehicle_maximum_deceleration_mps2": 5.0,
+    "tracker_speed_gain_per_s": 1.5,
+    "tracker_minimum_lookahead_m": 3.0,
+    "tracker_lookahead_time_s": 0.4,
+    "expected_state_tolerance": 1e-06
+  },
+  "vehicle_model": {
+    "wheelbase_m": 2.8,
+    "rear_axle_to_center_fraction": 0.5,
+    "maximum_speed_mps": 22.0,
+    "maximum_acceleration_mps2": 3.0,
+    "minimum_acceleration_mps2": -5.0,
+    "maximum_steering_rad": 0.5,
+    "maximum_steering_rate_rad_s": 0.6,
+    "maximum_yaw_rate_rad_s": 0.6,
+    "maximum_lateral_acceleration_mps2": 4.5,
+    "maximum_internal_step_s": 0.02
+  },
+  "nonanticipation": "One immutable HiddenSnapshot and one observation cutoff per plan_openloop search. No future ego pose, sensing callback, Bayesian update or hypothetical reveal is used to shrink occupancy. Actual observations create a new request.",
+  "decision_source": "Ported independent A_star.plan_openloop and its spatial/time lattice. No Full NLP, risk belief, HOCBF or EM DP/QP decision code is imported by the controller.",
+  "declared_adaptations": [
+    "Soft13m/s cruise tracking cost with an optimistic speed-error lower bound replaces progress maximization only for the Sixian request adapter. Physical speed limit remains22m/s and the14.2237m/s initial state is preserved.",
+    "Incoming edge acceleration is part of duplicate-node labels; adjacent edge acceleration differences are bounded. Continuous executed jerk is enforced and audited by the physical tracker, not claimed from constant-acceleration lattice edges.",
+    "Whole-body edge sweeps are certified against interval FRS envelopes, rather than endpoint-only tests. The declared trajectory interpolant is linear XY and shortest-angle yaw between0.01s samples, with an enclosing rotational-arc guard.",
+    "A returned nominal plan must pass shared geometry-centre bicycle rollout and a stopping backup after the first0.2s using the SAME observation cutoff. Search failure, certified braking and uncertified emergency are distinct statuses.",
+    "Visible car/truck/bus occupancies use bounded longitudinal acceleration at fixed last measured body heading/motion direction, with lateral uncertainty growth. This is an explicit lane-following engineering assumption, not arbitrary-turn reachability. Bicycle FRS bounds/models remain the stage4 frozen version.",
+    "Position projection uses analytic minimum braking and maximum accelerating displacement of each phase-component bounding box. It encloses the full phase-tube projection without constructing unused terminal-velocity cells.",
+    "Local lazy lattice construction and cached prepared geometry change computation only; source snapshots remain intact."
+  ],
+  "parameter_basis": "All new cost, tracker, clearance, error and explicit-vehicle motion bounds are engineering assumptions. Vehicle geometry/steering domain matches the existing comparison model. No accident future data or main-run performance is used to fit weights.",
+  "limits": [
+    "This implements an offline integration, not a realtime guarantee or a formal floating-point safety proof.",
+    "A finite family of crossing corridors and the explicit-vehicle motion assumptions limit model coverage.",
+    "Independent integration fromt0 is not yet a common-prefix three-method experiment.",
+    "The evaluator stops before executing an uncertified emergency action. Main benchmark recovery/computation admission rules need to be aligned explicitly."
+  ]
+}

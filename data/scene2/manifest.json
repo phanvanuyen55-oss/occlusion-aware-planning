@@ -1,0 +1,179 @@
+{
+  "case_id": "SUES251552",
+  "method": "full",
+  "source_start_collision_s": -10.32,
+  "source_start_video_s": 1.799999999999999,
+  "duration_s": 20.0,
+  "reference_speed_mps": 10.0,
+  "planning_period_s": 0.1,
+  "control_step_s": 0.01,
+  "sensing_period_s": 0.04,
+  "template_run": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\full_cruise13p5_replan0p1_pilot_20261128_01",
+  "sensor": {
+    "sensor_range_m": 50.0,
+    "sensor_fov_deg": 120.0,
+    "observer_longitudinal_offset_m": 0.0,
+    "boundary_sample_spacing_m": 0.5,
+    "geometry_tolerance_m": 1e-07,
+    "ray_endpoint_tolerance_m": 1e-06,
+    "minimum_interior_intersection_length_m": 1e-06,
+    "angular_tolerance_rad": 1e-09,
+    "minimum_blocked_samples_for_event": 1,
+    "minimum_blocked_fraction_for_event": 0.0,
+    "observer_classes": [
+      "car",
+      "truck",
+      "bus",
+      "motorcycle",
+      "tricycle"
+    ],
+    "target_classes": [
+      "bicycle",
+      "motorcycle",
+      "tricycle",
+      "pedestrian"
+    ],
+    "occluder_classes": [
+      "car",
+      "bus",
+      "truck"
+    ],
+    "sensor_coverage_mode": "sector_union",
+    "sensor_sectors": [
+      [
+        0.0,
+        120.0
+      ],
+      [
+        45.0,
+        100.0
+      ],
+      [
+        -45.0,
+        100.0
+      ],
+      [
+        135.0,
+        100.0
+      ],
+      [
+        -135.0,
+        100.0
+      ],
+      [
+        180.0,
+        60.0
+      ]
+    ],
+    "coverage_polygon_tolerance_m": 0.001
+  },
+  "initial_state": {
+    "x": 42.5,
+    "y": -18.80372582355546,
+    "v": 0.0,
+    "phi": 1.5707963267948966,
+    "a": 1.0,
+    "omega": 0.0,
+    "p_e": 14.19627417644454,
+    "steering": 0.0,
+    "slip_angle": 0.0,
+    "length": 4.926498364924626,
+    "width": 2.1941461460777885
+  },
+  "background_actor_map": {
+    "EGO": "5001",
+    "VRU": "5002",
+    "OCCLUDER": "5003"
+  },
+  "background_straight_continuation": {
+    "scope": "Bicycle reparameterized along its existing path; white uses its prescribed pace and route",
+    "bicycle_initial_time_scale": 0.87,
+    "bicycle_late_time_scale": 1.16,
+    "bicycle_time_scale_ramp_start_s": 8.2,
+    "bicycle_time_scale_ramp_duration_s": 1.5,
+    "bicycle_source_clock_delay_s": 0.0
+  },
+  "static_domain_area_m2": 6186.066975853527,
+  "static_domain_bounds": [
+    -48.22568846360696,
+    -35.2750819251778,
+    100.97451031921696,
+    86.66010591256179
+  ],
+  "hidden_hypothesis_count": 16,
+  "physical_model": "Inherited geometry-centre bicycle with unmeasured2.8m wheelbase; current CAD body dimensions",
+  "source_fingerprints": {},
+  "original_ego_not_background": true,
+  "preflight_checks": {
+    "initial_ego_state_and_gap_checked": true,
+    "white_bicycle_clearance_checked": true,
+    "white_within_road": true,
+    "first_white_brake_at_9p32": true
+  },
+  "white_car_speed_variant": {
+    "base_case": "SUES251552",
+    "design": "Offline EM occlusion stress case with first white brake at 9.32 s",
+    "clock": "seconds since ego takeover",
+    "integration": "Analytical integration of piecewise-linear acceleration, followed by smoothstep speed recovery",
+    "geometry": "Original CAD turn and tangent through the encounter, extended straight south approach, smooth transition to straight west exit",
+    "tail": "Hold 7.19722222222 m/s after 17.4878455921 s",
+    "white_path_sha256": "3caab855702f406e81168fea25e61774951c29018862ba722693ccaacf03c2cc",
+    "white_start_speed_mps": 1.3083333333333333,
+    "white_final_speed_mps": 7.197222222222222,
+    "white_vru_minimum_sampled_gap_m": 1.6369907723661594,
+    "white_maximum_sampled_road_outside_area_m2": 0.0,
+    "direct_evidence_threshold_unchanged": 0.5,
+    "brake_start_s": 9.32,
+    "brake_end_s": 11.529911319770475,
+    "brake_duration_s": 2.209911319770475,
+    "initial_white_ego_bumper_gap_m": 4.999999999807013,
+    "brake_acceleration_mps2": -2.13,
+    "brake_start_speed_mps": 5.111111111111111,
+    "white_vru_minimum_gap_time_s": 11.17,
+    "white_vru_gap_check_step_s": 0.0025,
+    "pre_brake_speed_monotone": true,
+    "pre_brake_acceleration_min_mps2": 0.0,
+    "terminal_brake_only": true,
+    "pre_brake_acceleration_max_mps2": 2.989570029799914,
+    "approach_acceleration_end_s": 3.1,
+    "approach_coast_speed_mps": 5.111111111111111,
+    "white_speed_at_brake_end_mps": 0.404,
+    "white_final_speed_start_s": 16.529911319770477,
+    "post_brake_acceleration_duration_s": 5.0,
+    "brake_acceleration_is_constant": true
+  },
+  "speed_reference_basis": "User-specified nominal reference speed of 10 m/s (36 km/h)",
+  "white_brake_speed_control": {
+    "occluder_id": "5003",
+    "vru_id": "5002",
+    "minimum_evidence": 0.2,
+    "minimum_deceleration_mps2": 0.2,
+    "confirmation_frames": 2,
+    "hold_s": 1.0,
+    "target_speed_mps": 2.5,
+    "maximum_requested_deceleration_mps2": 1.4,
+    "speed_gain_per_s": 2.0
+  },
+  "initial_position_variant": {
+    "pair_midpoint_forward_m": 5.0,
+    "white_forward_m": 6.5,
+    "ego_forward_m": 3.5,
+    "target_bumper_gap_m": 5.0
+  },
+  "offline_stress_case": {
+    "name": "advance10_south2_bike_ramp",
+    "advance": 10.0,
+    "south_shift": 2.0,
+    "shift_start": 25.0,
+    "shift_peak": 46.0,
+    "shift_hold": 54.0,
+    "shift_end": 67.0,
+    "white_peak_kmh": 18.4,
+    "white_rise": 3.1,
+    "bike_scale": 0.87,
+    "bike_scale_after": 1.16,
+    "bike_ramp_start": 8.2,
+    "bike_ramp_duration": 1.5,
+    "bike_delay": 0.0
+  }
+}

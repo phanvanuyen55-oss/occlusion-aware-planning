@@ -1,0 +1,690 @@
+{
+  "schema_version": 13,
+  "adaptation_name": "基于 Zhang–Fisac 2021 代码的 FRS 保守规划适配版",
+  "stage": "PERSISTENT_BICYCLE_POSTERIOR_INTEGRATED",
+  "ready_for_closed_loop": true,
+  "upstream_repository": "https://github.com/SafeRoboticsLab/Safe_Occlusion_Aware_Planning",
+  "upstream_paper": {
+    "authors": [
+      "Zixu Zhang",
+      "Jaime F. Fisac"
+    ],
+    "year": 2021,
+    "title": "Safe Occlusion-aware Autonomous Driving via Game-Theoretic Active Perception",
+    "venue": "Robotics: Science and Systems",
+    "doi": "10.15607/RSS.2021.XVII.066"
+  },
+  "upstream_local_root": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\Safe_Occlusion_Aware_Planning-main\\Safe_Occlusion_Aware_Planning-main",
+  "upstream_git_revision": null,
+  "revision_basis": "User-provided archive; version identified by local SHA256, no commit inferred",
+  "license": "BSD-3-Clause",
+  "license_file": "LICENSE",
+  "license_sha256": "36de7707d0f7daca558b2d457033f0e88027e696d8c81f16a3fd332a0903d13e",
+  "baseline_entry": "planner.A_star.plan_openloop",
+  "source_integrity_scope": "Three copied core files and upstream LICENSE",
+  "ported_files": [
+    {
+      "source_relative_path": "planning/search/A_star.py",
+      "snapshot_relative_path": "upstream_snapshot/planning/search/A_star.py",
+      "source_sha256": "8408804683a7cf3ab45793d56a2102e4990f72c359bc68949ac76f81f7a79dcf",
+      "adapted_relative_path": "planner.py",
+      "adapted_sha256": "877d2653387ea4070c0d8de6f12eea8fa2eb7dca01ed7482481b70e6cd36ab35",
+      "algorithm_definitions_unchanged": false,
+      "modifications": [
+        {
+          "category": "compatibility",
+          "before": "from os import P_ALL",
+          "after": ""
+        },
+        {
+          "category": "compatibility",
+          "before": "from commonroad.common.validity import is_list_of_natural_numbers",
+          "after": ""
+        },
+        {
+          "category": "compatibility",
+          "before": "from queue import PriorityQueue, Queue",
+          "after": "from queue import PriorityQueue"
+        },
+        {
+          "category": "compatibility",
+          "before": "from risk_analysis import ISpace",
+          "after": "from .interfaces import InformationSpaceLike as ISpace"
+        },
+        {
+          "category": "compatibility",
+          "before": "from planning.lattice import Lattice, Node",
+          "after": "from .lattice import Lattice, Node"
+        },
+        {
+          "category": "algorithm_correction",
+          "stage": "foundation_v2",
+          "description": "Reset per request from the actual seed; independent vehicle limits and lateral cap via config factory; remove state rounding and guard parent-chain reconstruction. Upstream open-loop search structure retained."
+        },
+        {
+          "category": "algorithm_and_scene_adaptation",
+          "stage": "openloop_v5",
+          "description": "Fixed observation context, dense swept-edge rejection,13m/s soft cruise cost, incoming-acceleration labels, lazy local lattice and independently verified physical admission/execution. Independent plan_openloop structure retained; no Full/EM decisions imported."
+        }
+      ],
+      "definition_changes": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "A_star"
+        ]
+      }
+    },
+    {
+      "source_relative_path": "planning/lattice/lattice.py",
+      "snapshot_relative_path": "upstream_snapshot/planning/lattice/lattice.py",
+      "source_sha256": "e57307c73846e3da5b88e7018b98531d64b58288ca8eb09c4724ed711854ba87",
+      "adapted_relative_path": "lattice.py",
+      "adapted_sha256": "12adcf94c40fa4541814aa073fba44384abbcd47e527a8a3274e073ad3fae138",
+      "algorithm_definitions_unchanged": false,
+      "modifications": [
+        {
+          "category": "compatibility",
+          "before": "from planning import Route",
+          "after": "from .interfaces import RouteLike as Route"
+        },
+        {
+          "category": "compatibility",
+          "before": "from risk_analysis.shadow import InOutBound",
+          "after": ""
+        },
+        {
+          "category": "algorithm_correction",
+          "stage": "foundation_v2",
+          "description": "Integer spatial/time indices, actual-state grid origins, bounded velocity indexing and distinct continuous speed labels; lower-g records reopen with their new parent, stale/equal labels rejected."
+        },
+        {
+          "category": "algorithm_and_scene_adaptation",
+          "stage": "openloop_v5",
+          "description": "Fixed observation context, dense swept-edge rejection,13m/s soft cruise cost, incoming-acceleration labels, lazy local lattice and independently verified physical admission/execution. Independent plan_openloop structure retained; no Full/EM decisions imported."
+        }
+      ],
+      "definition_changes": {
+        "added": [
+          "_axis",
+          "grid_index"
+        ],
+        "removed": [],
+        "changed": [
+          "Lattice",
+          "Node",
+          "Station",
+          "Vertex"
+        ]
+      }
+    },
+    {
+      "source_relative_path": "risk_analysis/reachable_set.py",
+      "snapshot_relative_path": "upstream_snapshot/risk_analysis/reachable_set.py",
+      "source_sha256": "7023bc57116020b8db039c7507a0a88bec4555a0e9d7459fdc3873a245f6fca2",
+      "adapted_relative_path": "frs_math.py",
+      "adapted_sha256": "a568c554e041041fa7703a122dc3a25ef84abeed048626302bd8572fc2d5649c",
+      "algorithm_definitions_unchanged": false,
+      "modifications": [
+        {
+          "category": "compatibility",
+          "before": "from matplotlib import pyplot as plt",
+          "after": ""
+        },
+        {
+          "category": "compatibility",
+          "before": "from datetime import datetime",
+          "after": ""
+        },
+        {
+          "category": "compatibility",
+          "before": "if __name__ == \"__main__\":",
+          "after": "if __name__ == \"__main__\":\n    from matplotlib import pyplot as plt"
+        },
+        {
+          "category": "algorithm_correction",
+          "stage": "foundation_v2",
+          "description": "Analytic affine-envelope cell bounds and convex outer hull replace sampled-boundary concatenation; degenerate sets preserved; intermediate braking closure and complete merge-boundary extrema corrected."
+        }
+      ],
+      "definition_changes": {
+        "added": [
+          "_boundary",
+          "_count",
+          "_finite",
+          "_integral_envelope",
+          "_validate"
+        ],
+        "removed": [],
+        "changed": [
+          "double_integrator_merge_dangerzone",
+          "double_integrator_reachable_tube",
+          "double_integrator_reachable_tube_cb",
+          "double_integrator_reachable_tube_fb",
+          "double_integrator_stop_dangerzone",
+          "double_integrator_stop_distance",
+          "translate_polygon"
+        ]
+      }
+    }
+  ],
+  "new_modules": [
+    "__init__.py",
+    "config.py",
+    "interfaces.py",
+    "scene_adapter.py",
+    "occlusion.py",
+    "occupancy.py",
+    "state_checker.py",
+    "controller.py",
+    "run.py",
+    "audit.py",
+    "observations.py",
+    "hidden_config.py",
+    "planning_config.py",
+    "planning_request.py",
+    "trajectory.py",
+    "evaluation.py",
+    "bicycle_reachability.py",
+    "vehicle_reachability.py",
+    "vehicle_belief.py",
+    "vehicle_prediction.py",
+    "bicycle_belief.py"
+  ],
+  "modification_summary": {
+    "compatibility": "Optional CARLA/OpenDRIVE/plotting imports remain isolated; BSD license and author snapshots retained.",
+    "scene_adaptation": "Executable independent fixed-cutoff open-loop FRS search, whole-body edge collision checks, physical tracking, fresh-observation revalidation and replanning; evaluator owns CSV/background continuation.",
+    "algorithm_changes": "Declared cruise/collision/execution adaptations retain independent A_star.plan_openloop; no original-author benchmark reproduction or full-duration performance claim.",
+    "experiment_protocol": "User ego/physics/clocks/grid settings frozen;3s nominal search and2/3/4s paired lawful-input diagnostics, with fixed5s support/backup; independent20s-limit pilot and explicit termination/failure classes.",
+    "observed_bicycle_v2": "Observed bicycle free-direction disk replaced by bounded-turn continuous-interval support tube; actual heading history and analytic body/position support expansion; old disk retained only as an intersecting universal path-length outer bound.",
+    "lost_occluder_v3": "Only lost-vehicle visibility envelopes: fixed last observed direction, nonnegative bounded speed and asymmetric acceleration/braking, measured OBB, lateral drift and position error; analytic outer halfplanes. No road graph, age deletion, free-space input or decision-policy change.",
+    "current_free_space_v4": "Shared optional immutable current-frame continuous-depth evidence. Vehicle state outer sets propagate then intersect positive measurements and free-space-compatible body-point constraints; holes/disconnected pieces retained. Actual free observations also update anonymous hypotheses and explicit vehicle predictions. No Full/EM/FRS decision-policy or recovery retuning.",
+    "shared_vehicle_prediction_v5": "One immutable VehiclePrediction is created after current VehicleBelief conditioning and is consumed by shadow projection and explicit collision prediction. Legacy APIs delegate to the same model; predicted shadows remain distinct from measured free/sensor unknown space. Nonconvex/disconnected geometry uses separately verified convex covers rather than one global hull.",
+    "verified_outer_segment_cover_v6": "A valid-input Minkowski segment union can be GEOS-invalid at numeric coincident edges. Recover only with a verified enclosing per-component endpoint convex cover, maintaining disjoint branches. No invalid source repair or shrinking make_valid/buffer0. Failed complete rerun retained; all acceptance checks repeated before retry."
+  },
+  "pending_work": [
+    {
+      "id": "MODEL_COVERAGE_LONG_RUN",
+      "status": "PENDING",
+      "description": "Validate the frozen crossing-corridor and explicit-vehicle fixed-heading/lateral-band assumptions through the occlusion/intersection phase; analyse conservatism and planning failures"
+    },
+    {
+      "id": "OBSERVED_HIDDEN_MODEL_ALIGNMENT",
+      "status": "PENDING",
+      "description": "Step2: align anonymous/observed motion domains and develop validated measurement conditioning/association without removing other hidden hypotheses"
+    },
+    {
+      "id": "RECOVERY_CERTIFICATE_POLICY",
+      "status": "PENDING",
+      "description": "Step3/4: retain/revalidate old actions, specify terminal safety and additional frozen-FRS recovery candidates"
+    },
+    {
+      "id": "V7_FAIR_CLOSED_LOOP_BENCHMARK",
+      "status": "PENDING",
+      "description": "Retry fresh common-entry20s Full/EM/FRS after the numerical projection fix. Preserve the failed pre-entry attempt and all historical results; do not infer passage from acceptance tests."
+    }
+  ],
+  "reference_files": [
+    {
+      "source_relative_path": "risk_analysis/state_checker.py",
+      "snapshot_relative_path": "upstream_snapshot/risk_analysis/state_checker.py",
+      "source_sha256": "99a0046921ddf6992db1ac0f7dfc1fd3fecebb38c4d7f19d7c11339e5b80f244",
+      "scope": "Reference only: new StateChecker implements parameterized prediction/front-stopping primitives, not the original complete CARLA intersection checker"
+    }
+  ],
+  "completed_work": [
+    {
+      "id": "FRS_GEOMETRY",
+      "status": "COMPLETE",
+      "scope": "Real-arithmetic outer-bound construction plus geometry and sampled admissible-trajectory tests, not formal machine verification"
+    },
+    {
+      "id": "LATTICE_INDEX",
+      "status": "COMPLETE",
+      "scope": "Integer dl/dp/time keys, inclusive bounds and floating-point tolerance"
+    },
+    {
+      "id": "NODE_REOPENING",
+      "status": "COMPLETE",
+      "scope": "Lower accumulated cost replaces the full label/parent; different velocity states preserved"
+    },
+    {
+      "id": "VEHICLE_PARAMETERS",
+      "status": "COMPLETE",
+      "scope": "Independent4.8x1.8m, +3/-5m/s2, physical22m/s passed through factories; cruise13m/s remains distinct"
+    },
+    {
+      "id": "PREDICTION_TIME",
+      "status": "COMPLETE",
+      "scope": "Predict from last measurement through requested time, including observation age; unsupported coverage raises instead of clipping"
+    },
+    {
+      "id": "STATIC_MAP_R0_B04",
+      "status": "COMPLETE",
+      "scope": "Pinned static geometry, XY-only R0, static crossing guides and shared B04 pass-through predicate"
+    },
+    {
+      "id": "SAMPLED_WHOLE_BODY_ROAD",
+      "status": "COMPLETE",
+      "scope": "OBB pose containment and <=0.01s trajectory sampling; no continuous-time or dynamic-collision proof"
+    },
+    {
+      "id": "CONTROLLER_INPUT_CAUSALITY",
+      "status": "COMPLETE",
+      "scope": "Existing ControllerInput whitelist, ordered measurement prefix, verified CV ages/counts, branch-specific memory; shared sensor rules remain evaluator responsibility"
+    },
+    {
+      "id": "CAUSAL_HIDDEN_SET_FILTER",
+      "status": "COMPLETE",
+      "scope": "Shared ideal sensor rules; current and retained vehicle shadows; entire-body certified-empty filtering; unknown map exterior retained"
+    },
+    {
+      "id": "RANGE_EXTERIOR_ARRIVALS",
+      "status": "COMPLETE",
+      "scope": "Each declared guide extended upstream by vmax*5s plus body/numerical margin; open-boundary arrivals retained, independent of50m sensor range"
+    },
+    {
+      "id": "HIDDEN_BICYCLE_FRS",
+      "status": "COMPLETE",
+      "scope": "Continuous position/speed outer sets; independent +a/-d and speed saturation; point and interval body occupancies; no shrinking polygon repair"
+    },
+    {
+      "id": "KNOWN_LOST_UNKNOWN_MANAGEMENT",
+      "status": "COMPLETE",
+      "scope": "Observed bicycles use V2 bounded-turn outer tubes and retained actual heading history; stale targets not deleted; detections never consume unrelated anonymous hypotheses"
+    },
+    {
+      "id": "BICYCLE_BOUND_FREEZE_SENSITIVITY",
+      "status": "COMPLETE",
+      "scope": "Engineering assumptions separately frozen before main run;12 causal-prefix variants with explicit bound incompatibility reporting; no closed-loop performance claim"
+    },
+    {
+      "id": "OPENLOOP_NONANTICIPATION",
+      "status": "COMPLETE",
+      "scope": "Immutable snapshot/cutoff, forbidden future-observation callback, actual observations alone create new contexts"
+    },
+    {
+      "id": "WHOLE_EDGE_FRS_REJECTION",
+      "status": "COMPLETE",
+      "scope": "Dense whole-body pose-interpolant sweeps against interval occupancies; analytic spatial projection encloses phase projection"
+    },
+    {
+      "id": "SOFT_CRUISE_AND_EXECUTED_JERK",
+      "status": "COMPLETE",
+      "scope": "Nominal13m/s and physical22m/s separated; incoming acceleration retained in labels; coarse edge acceleration differences bounded; actual feedback jerk within5m/s3"
+    },
+    {
+      "id": "INDEPENDENT_TRACKING_REPLANNING",
+      "status": "COMPLETE",
+      "scope": "Physical bicycle tracking, fresh-observation revalidation, current-state replanning, checked braking backup and explicit uncertified emergency"
+    },
+    {
+      "id": "EVALUATOR_CONTROLLER_SEPARATION",
+      "status": "COMPLETE",
+      "scope": "CSV/future backgrounds only evaluator-side; controller receives static context plus ControllerInput;2s real-data integration passed"
+    },
+    {
+      "id": "USER_PARAMETER_PROTOCOL",
+      "status": "COMPLETE",
+      "scope": "Exact supplied initial/cruise/physical parameters and separate sensing/search/replanning/execution clocks; B04 criterion unchanged"
+    },
+    {
+      "id": "PAIRED_HORIZON_SENSITIVITY",
+      "status": "COMPLETE",
+      "scope": "2/3/4s requests at identical4.52/4.80s lawful histories; fixed hidden source support and braking backup; resource/admission results separated"
+    },
+    {
+      "id": "STANDALONE_20S_LIMIT_PILOT",
+      "status": "COMPLETE",
+      "scope": "Serial standalone preexperiment executed under20s limit; actual termination and B04 outcome recorded, no success inferred from validation pass"
+    },
+    {
+      "id": "OBSERVED_BICYCLE_BOUNDED_TURN_V2",
+      "status": "COMPLETE",
+      "scope": "Analytic outer supports and legal heading history, stationary/age/wrap/cap/stop/interval coverage; geometry and range checked separately; no map branch pruning or recovered performance claim"
+    },
+    {
+      "id": "LOST_OCCLUDER_DIRECTIONAL_ENVELOPE_V3",
+      "status": "COMPLETE",
+      "scope": "Requested lost-vehicle motion-set revision and fixed-history validation; no new closed-loop passage claim."
+    },
+    {
+      "id": "CURRENT_SENSOR_FREE_SPACE_CONDITIONING_V4",
+      "status": "COMPLETE",
+      "scope": "Shared sensor output, causal whitelist, persistent vehicle posterior, anonymous current negative evidence and conditioned prediction. Unit/geometry/saved-history validation; no new closed-loop comparison."
+    },
+    {
+      "id": "SHARED_VEHICLE_OCCLUSION_COLLISION_V5",
+      "status": "COMPLETE",
+      "scope": "Posterior -> one frozen vehicle state -> current shadow projection -> certified-empty anonymous bicycle filtering; exact current-body/state identity checked against collision forecasts. No full-duration closed-loop performance claim."
+    },
+    {
+      "id": "VERIFIED_OUTER_SEGMENT_COVER_V6",
+      "status": "COMPLETE",
+      "scope": "Numerical failure fallback from valid source/end components with explicit enclosure checks and counters. Motion/sensing parameters and decision/recovery policies unchanged."
+    },
+    {
+      "id": "VERIFIED_OUTER_AFFINE_COVER_V7",
+      "status": "COMPLETE",
+      "scope": "Verified outer affine covers for positive reachability; invalid negative-evidence translations are withheld. No motion/sensor-bound changes."
+    }
+  ],
+  "adapted_module_sha256": {
+    "__init__.py": "01be2aa64d3158bbb9b1c5df34b08c62a56222c09f45fb3e1cb4d820a8db4bce",
+    "audit.py": "a2d6152f6d9ab58e4dff0a1f758fb61c78f93f58a2e4731467068fc3659278e2",
+    "bicycle_reachability.py": "9c7d8db07d4517285ce7ab3c808b008d04e2ffe4a8babf528c19228d115ebcd6",
+    "config.py": "7a3c2b171e41056f30f6d1d6f0d12f13300dd7abd7861e471f1fcf7aa4b2b42e",
+    "controller.py": "6189b82eaa0ebe9805324b90380e9a598495b55ad5b46f8f4eac212ff9dfb700",
+    "evaluation.py": "f34c90d49a62d70740f62640ecc6aeeb25bba09f538dc9f781c66abf8a978b88",
+    "frs_math.py": "a568c554e041041fa7703a122dc3a25ef84abeed048626302bd8572fc2d5649c",
+    "hidden_config.py": "1c2e89445d5c4704e850b37ece759749421d19f52acaca86ce65c6bd4c0a526f",
+    "interfaces.py": "3c95f70253ee0937aed8aa0fe3af758ae8cf314572083db03a8cbb2bfdb15c83",
+    "lattice.py": "12adcf94c40fa4541814aa073fba44384abbcd47e527a8a3274e073ad3fae138",
+    "observations.py": "c0b4205a001602bf4f7c2cea8955a176b6de5cfd45df35f9f981d55a72247f61",
+    "occlusion.py": "69d2c563efbe8c9e68555af2e775a6064d46451c2007b24d9db0da85f870ddda",
+    "occupancy.py": "2cd9a27fe9b054f273aea67e2bea701b2b25edbcdf304af3ab31f8d73fef0b2e",
+    "planner.py": "877d2653387ea4070c0d8de6f12eea8fa2eb7dca01ed7482481b70e6cd36ab35",
+    "planning_config.py": "4b82242ab632aef7f40426c7edec63687eb0324d29473114ecfef8cd969e6436",
+    "planning_request.py": "2899c9e353dffaedabb0e1ec142515fc85983dfbbdaf5a6475c1eb9a2df13340",
+    "run.py": "f103436b13906725edf1fbaa868d8e76dd48a3cea536ed7cde934d818ca61c29",
+    "scene_adapter.py": "685a00f3b93021068055ca77405a58fb4230c5e8b0440507c249323516f7764f",
+    "state_checker.py": "2acbe2a9deb01540a2ce641c34857f571a6c58938ff4103e6e394cacf68e1ebc",
+    "trajectory.py": "c0fe585a91c12824821a1cfede4a761dce4993cc2dfe612bdd03463bead4cc64",
+    "vehicle_belief.py": "0b893522a4ffd7de15008da2d3d87c006f65b54fec8e5707580f44c5b71b02dd",
+    "vehicle_prediction.py": "ae34ce2e1aef529d01705ea05682ce890174cde36dd1630dca901e39bb589b98",
+    "vehicle_reachability.py": "69b6eb893281305e97d14336fb0d55ec8172261f295931f7561fca8f632f2a95",
+    "bicycle_belief.py": "5ed1852807a9a6a922974255397a2cd9fafb2d659f1c9a82b7042f1097cf7e78"
+  },
+  "validation_records": {
+    "unit_tests": 26,
+    "coverage_cases": 110,
+    "covered_admissible_states": 569838,
+    "missed_states": 0,
+    "unit_tests_log": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_foundation_20261120_01\\unit_tests.log",
+    "geometry_coverage_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_foundation_20261120_01\\validation.json",
+    "stage1_manifest_sha256": "1930f363041461852d48c194a385bbe09fec3501ae099be3fcb46c49a12e39c6"
+  },
+  "stage3_validation_records": {
+    "unit_tests": 45,
+    "new_scene_input_tests": 19,
+    "validation_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_static_adapter_20261120_01\\validation.json",
+    "static_inputs_sha256": {
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\config_full_map_0_20s_full_r0_reference13mps_visibility_20261120.json": "44b4ab219bab500f6472c88db45ceaea254a83d21de33ed4dbb468e763bc624e",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\full_map\\output\\CHN_SixianFullMap-1_scene.xml": "7ab4f2907825c4b3fce81c67e23bee9de7e5f6f525c4962e8f8cfe94effefa5e",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\corridor_v2\\hard_drivable_area.geojson": "4a1f6ab51b523342608fa24a4e3bf7e32ad780f3feaebd7bfdc9ae8a83449844",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\corridor_v2\\junction_public_area.geojson": "599b4e9644c11092606f5855a041cd6bd626b7ed3905f95b167b9fe978d2e2b8",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\corridor_v2\\provenance.json": "3c3479ce07b3e236e77307a120ed7c232cb0ce36746bbfa0a43f494ed16a3e91",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\soft_route_r0_v1\\route.json": "9acdaecb9b27d386c7c6596c25356423683a906e63a6014a005aa549a69021c9",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\soft_route_r0_v1\\provenance.json": "2618ad9273b77c389d75f4d21e4df99952a37ac4503c30481a0b3d81b3e9e315",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\full_map\\output\\road_surface.geojson": "e823e1a9709528b038675e6a71f235b16ac4da80bc80b55cad10aa0f1b1ad0ae",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\full_map\\output\\all_road_strips.geojson": "53ed13f526acba5de98e0d74c6236583a7fb35fd6cb75a2e53858a6aea18c688",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\full_map\\output\\lanelet_geometry.json": "28efe35e06a57fc7711d9f16cc0719e176103686e5b57c06ef6af2ae40651493",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\CommonRoad地图\\full_map\\output\\assumptions.json": "e62e5d3c8e77d6f26a794f98310d382fa7e78f8d0dd34f22b5cd9606bcbc78c0",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\jh700_vru722_time_shift1p5_pilot5x4_wait_schedule_20261105\\sample_0001\\full\\closed_loop\\full\\frozen_config.json": "4cbcf5219166b5c9d14de88dbbe09e9ff42fed7264f71359a53f776dc624309d"
+    },
+    "stage2_manifest_sha256": "6fb53af7e24296355d8db8aa8afe93ee5da0bdfdcb8072bd5298f97b7997b3e7",
+    "test_source_sha256": "9595c8eb8b3e679229aed0403f58bb7659b2b13d2e0086aaf1e8c4b96d8b36f2"
+  },
+  "adapted_resource_sha256": {
+    "hidden_model_frozen_v1.json": "b068b6cc06500b72781235b1001dc16157eec91e62aeb4f3890acd647381ccd7",
+    "hidden_model_frozen_v2.json": "04129953b21f748d51185490e57a4f1fef100ac5ab37a73abd862f9dcc366955",
+    "hidden_model_frozen_v3.json": "cec90ab6645234e0ed22bfc3c0180dd7fe64611989e1e3063cb1e30daf5fa73c",
+    "hidden_model_frozen_v4.json": "0082b66dc9db4079c45cd955394f857ac2f46e37d5bfeb8b975fd348a1a7d6c4",
+    "hidden_model_frozen_v5.json": "8b0e615abd368729a2e3f4ce472290ef58db844667f687668cb930732ea3d245",
+    "hidden_model_frozen_v6.json": "c7fe5e59d3705c45c4390aedce88dfe101658f5766dfc9d7579a2def9e0c469a",
+    "hidden_model_frozen_v7.json": "16c410e5bcd994384be257a4b53b62d215efb0107b1f8a55e32fe5612d95b149",
+    "pilot_parameters_frozen_v1.json": "0a252e2a10fa508dfe16e5fe46e9487fa2c555b03c8997bf1f0e79798a80add4",
+    "planning_model_frozen_v1.json": "52ebda31b5cf24d099aee879f62ca4a6557f6e5fc04bf953d1fabf7886ddc818",
+    "hidden_model_frozen_v8.json": "19d92e37e52efa3a787dbb8c00b1c69721f8359fb92aa81b8abfdd229ea2f869",
+    "pilot_parameters_frozen_v2.json": "e8728b8c6db74c1b82bbd7be1b526d6ebf0ec9ea525d92673f7e247a85debf89"
+  },
+  "stage4_validation_records": {
+    "unit_tests": 66,
+    "new_hidden_frs_tests": 21,
+    "validation_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_hidden_frs_20261120_01\\validation.json",
+    "sensitivity_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_hidden_frs_20261120_01\\sensitivity.json",
+    "frozen_parameter_file": "hidden_model_frozen_v1.json",
+    "frozen_parameter_sha256": "b068b6cc06500b72781235b1001dc16157eec91e62aeb4f3890acd647381ccd7",
+    "stage3_manifest_sha256": "6b3426399843e40ad43ddc8b1cc06a9a8fc567816b78cf1d57e6e3e55517757f",
+    "test_source_sha256": "0352ad7abe5169509630a75c0251f506a00062332350967c4a831ebfb69574ab",
+    "lawful_replay_counts": {
+      "full": 1748,
+      "em": 1741
+    }
+  },
+  "stage5_validation_records": {
+    "unit_tests": 87,
+    "new_openloop_tests": 21,
+    "report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_openloop_20261120_01\\validation.json",
+    "real_loop": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_openloop_20261120_01\\real_closed_loop_2s_final",
+    "previous_manifest_sha256": "791487a2d906acd305a012934316f87692e8539862b51af0ff68eb7a871c6044",
+    "independent_dynamics_max_residual": 3.552713678800501e-15,
+    "planning_snapshots_reproduced": 10,
+    "tests_sha256": "c15a4ccacad9cd8c5e1139fcebb1173e31dc07bba882839f7320f75b66f87140"
+  },
+  "stage6_validation_records": {
+    "unit_tests": 93,
+    "new_parameter_tests": 6,
+    "report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_parameters_pilot_20261121_01\\validation.json",
+    "horizon_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_parameters_pilot_20261121_01\\horizon_sensitivity.json",
+    "pilot_directory": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_parameters_pilot_20261121_01\\pilot_H3_limit20s_serial",
+    "pilot_B04_completed": false,
+    "pilot_end_time_s": 4.8,
+    "previous_manifest_sha256": "52de9492068f33aed33cf06b268e135cd96568a57548028461ab4fc6c5973727",
+    "protocol_sha256": "0a252e2a10fa508dfe16e5fe46e9487fa2c555b03c8997bf1f0e79798a80add4",
+    "test_sha256": "14d7172924ae3f3aad63e68f8ecfc7474e1fd5abbe26771d34f17fc8880ebf8b",
+    "terminal_diagnosis": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_parameters_pilot_20261121_01\\terminal_certificate_diagnosis.json",
+    "terminal_diagnosis_sha256": "f21e5913ffdcb18ca1dc062d3ea5b88d13d6c4e556b944bebedbf73ceec4834e"
+  },
+  "observed_model_revision": {
+    "version": "BOUNDED_TURN_UNICYCLE_OUTER_SUPPORT_V2",
+    "scope": "Step1: observed bicycle outer tube plus legal heading-history plumbing. Anonymous path model and recovery policy unchanged.",
+    "prior_manifest_sha256": "88fde2ecb05463f52fa79089afe45164a0f5a244420ca342bbf169a5a23ef066",
+    "prior_source_archive": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_tube_20261121_01\\source_before",
+    "parameter_file": "hidden_model_frozen_v2.json",
+    "model_assumptions": "Engineering ODD/error bounds, not attributed to a standard or the upstream paper. Frozen before this revision validation.",
+    "proof_scope": "Slabwise speed/heading intervals, integrated upper support bounds, continuous-interval maxima, analytic position/body disk support expansion, finite halfplane outer intersection. Empirical coverage separately from geometry validity; no formal IEEE arithmetic claim.",
+    "route_semantics": "All kinematically compatible directions/map branches and map exterior retained. No nearest-guide association or car-road clipping.",
+    "history_semantics": "Actual ordered measurements only; per-target1s window retained relative to last measurement including stale targets; full history bound into frozen request digest.",
+    "integration_changes": [
+      "bicycle_reachability.py added",
+      "observed_occupancy replaced path-length disk with bounded-turn tube intersected with enclosing path-length disk",
+      "HiddenSnapshot immutable bicycle_history added",
+      "planning request digest includes history",
+      "V1 frozen model retained and V2 added",
+      "test fixture moving bicycle body yaw aligned with its velocity, separate inconsistent-heading tests retained"
+    ]
+  },
+  "historical_stage7_comparison": {
+    "report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_three_methods_20261121_01\\analysis_summary.json",
+    "source_snapshot": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_three_methods_20261121_01\\source_snapshot",
+    "note": "Historical hashes refer to the archived V1 runtime, not the revised live workspace."
+  },
+  "observed_bicycle_v2_validation_records": {
+    "report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_tube_20261121_01\\validation.json",
+    "unit_tests": 115,
+    "new_tests": 17,
+    "coverage_points": 117144,
+    "coverage_misses": 0,
+    "geometry_validity_checks": 30,
+    "sensitivity_variants": 9,
+    "critical_old_overlap_m2": 0.735443620202155,
+    "critical_new_overlap_m2": 0.0,
+    "unchanged_braking_policy_passed": true,
+    "complete_saved_stream_replay": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_tube_20261121_01\\complete_packet_replay.json",
+    "tests_sha256": "30b0c3c12562508ad2166e1f5a6ae0a9fd4129099cf2c43ccbad6f228bac0f8f",
+    "V1_and_upstream_files_unchanged": 683,
+    "fair_closed_loop_rerun_done": false
+  },
+  "lost_occluder_model_revision": {
+    "version": "FIXED_OBSERVED_DIRECTION_ACCEL_BRAKE_OUTER_ENVELOPE_V3",
+    "prior_manifest_sha256": "cea0ac2b143c63279ceef102d865700e597ac2f3a0303de632a10ce39206ba01",
+    "prior_source_archive": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_occluder_20261121_01\\source_before",
+    "parameter_file": "hidden_model_frozen_v3.json",
+    "user_scope": "Last measured heading/speed and acceleration/braking bounds. Road-topology proposal excluded by the user.",
+    "direction_assumption": "Fixed last measured velocity direction above0.5m/s, otherwise body yaw; default direction error0, optional predeclared5/10/20degree sensitivity. Fixed measured body yaw, no arbitrary turning or reversing coverage.",
+    "bounds": "Nominal22m/s,+3/-5m/s2,speed error0.25m/s,lateral drift rate0.1m/s,position error0.2m. Effective speed cap widens to contain the measured speed interval.",
+    "basis": "Engineering assumptions aligned with the existing explicit-vehicle prediction model, not a standard or a parameter derived from future accident truth.",
+    "analytic_coverage": "Minimum progress from full braking of the lower measured speed; maximum from full acceleration of the upper measured speed with cap saturation. Exact sector support over this progress interval plus measured OBB, drift segment and position disk. Finite outward halfplanes enclose this declared motion class; no shrinking geometry repair.",
+    "unchanged": [
+      "fresh measured occluder body",
+      "observed bicycle bounded-turn model",
+      "hidden hypotheses and negative evidence policy",
+      "measurement retention and causal adapter",
+      "A_star.plan_openloop",
+      "controller and recovery policy",
+      "sensor configuration",
+      "ego parameters and B04 predicate"
+    ],
+    "new_closed_loop_rollout_done": false
+  },
+  "lost_occluder_v3_validation_records": {
+    "unit_tests": 140,
+    "new_vehicle_unit_tests": 14,
+    "unit_log": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_occluder_20261121_01\\unit_tests.log",
+    "geometry_validity_checks": 324,
+    "admissible_body_points_checked": 41472,
+    "coverage_misses": 0,
+    "geometry_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_occluder_20261121_01\\geometry_coverage.json",
+    "paired_replay_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_heading_occluder_20261121_01\\paired_replay.json",
+    "legal_sensor_packets": 503,
+    "instantaneous_sensitivity_variants": 12,
+    "protected_historical_files_unchanged": 297,
+    "new_closed_loop_rollout_done": false
+  },
+  "free_space_model_revision": {
+    "version": "SHARED_CURRENT_DEPTH_PERSISTENT_VEHICLE_SET_FILTER_V4",
+    "prior_manifest_sha256": "4a548ca1cccae05a31ad677f7fd00cf6a806d26955be0d4aa7f749d510b82eaf",
+    "prior_source_archive": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_free_space_filter_20261121_01\\source_before",
+    "parameter_file": "hidden_model_frozen_v4.json",
+    "sensor_model": "IDEAL_CONTINUOUS_DEPTH_SHARED_OPACITY_V1",
+    "sensor_change": "A new continuous ideal geometric depth-free output at current sensor ticks; same shared range/FOV/observer origin/opacity and unchanged semantic any-contour detection predicate. No finite-ray interpolation, identity/oracle/future-state fields.",
+    "sensor_availability": "Same public ControllerInput field and generator in Full/EM/FRS. The algorithms may consume it differently; equal information availability is not equal algorithm internals.",
+    "state_update": "Outer XY centre set x speed interval. Propagate prior; intersect new measured position/speed; remove centres where a fixed OBB centre/corner/edge-midpoint lies in certified free space. Nine actual body points are an INNER approximation of incompatible poses, so untested body intersections remain conservative.",
+    "geometry": "Polygon+segment Minkowski propagation retains disconnected pieces and holes. Valid geometry may be simplified/outward-offset ONLY when it is checked to cover the entire original set; otherwise keep original. Forbidden-centre geometry is never outward-enlarged.",
+    "identity": "Lost/stale identities remain in history and posterior. An empty/incompatible posterior raises transactionally; no age-based deletion or fabricated safe state.",
+    "causality": "Evidence has current timestamp/frame/scene/pose/configuration validation. Missing fields/frames add no negative evidence. Conditioned state/evidence is bound into immutable planning request hashes; no hypothetical future sensing.",
+    "unchanged": [
+      "cruise13m/s and initial14.223712220973656m/s",
+      "V3 car kinematic bounds",
+      "V2 identified bicycle motion tube",
+      "A_star.plan_openloop",
+      "controller/backup/recovery policy",
+      "physical vehicle limits",
+      "B04 pass criterion"
+    ],
+    "limitations": [
+      "Ideal continuous depth is a new sensor assumption. No unmodeled buildings/foliage/noise/detector misses are covered.",
+      "Fixed last observed vehicle direction does not cover arbitrary turning or reversing.",
+      "Position/speed correlations and unprobed body intersections remain conservative.",
+      "Identified/lost bicycle set conditioning remains a separate stage.",
+      "Only fixed historical ego-state replay was performed; no new closed-loop speed recovery or B04 outcome."
+    ]
+  },
+  "free_space_v4_validation_records": {
+    "unit_tests": 199,
+    "new_free_space_tests": 31,
+    "skipped": 0,
+    "unit_summary": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_free_space_filter_20261121_01\\unit_summary.json",
+    "independent_repeated_filter_true_body_points": 1800,
+    "independent_true_centre_states": 360,
+    "missed_true_body_points_in_unit_oracle": 0,
+    "geometry_validity_and_coverage_checked_separately": true,
+    "actual_three_branch_input_equivalence_test_passed": true,
+    "saved_ego_sensor_replay": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_free_space_filter_20261121_01\\replay_summary.json",
+    "saved_sensor_frames": 502,
+    "original_actor_measurements_matched": 724,
+    "retained_posterior_cases": 385,
+    "lost_track_current_negative_area_contractions": 1,
+    "prior_historical_files_unchanged": 368,
+    "new_closed_loop_comparison_done": false
+  },
+  "adapted_shared_module_sha256": {
+    "planning_control/free_space_observation.py": "f27e23f9a45db037df58b1844e95b0ad9ade3c3a7a96a5cf992d5c15cb779642",
+    "planning_control/controlled_ego_336.py": "1c1fc381a2bb9544673fb8bc96a46560ebdc325b0b5dc4101ef5f52d96bdb9c3",
+    "planning_control/jh_legacy_planner.py": "8fd3cecdf596aea1e495e53b9b5de2aa966efe0a3e0249bf73828ab34e016234",
+    "datasets/depth_free_space.py": "cb9dc17f5b788f348cdc87396676b99aaa1bbd714d6ca57922de6de612111d89",
+    "datasets/jh_closed_loop_scene.py": "c8703f7837686cc7aa06d92884044b155e7bf7a3c2877a2d082012b91d3cc6dd",
+    "experiments/run_sixian_three_method_comparison.py": "163c2d86a8b02b4fb909b5c79f9fbff06d7e603dfef005655360042217c07ab3",
+    "experiments/frs_sixian_continuation.py": "5c40c8060c67eba8ea061cf7fb685bba379e4c575fd402e2c395da380b75b3c4",
+    "experiments/frs_sixian_continuation_extended.py": "638eb8f9cc965c3bd7e3d170b211f350c36a5a851077015b3d62741dcef95a11"
+  },
+  "shared_vehicle_prediction_revision": {
+    "version": "SIXIAN_SHARED_VEHICLE_STATE_V5",
+    "parameter_file": "hidden_model_frozen_v5.json",
+    "prior_manifest_sha256": "ccd2c69d742a406d658c63b59216346796170edcc52f6924422d8e3f2199e85c",
+    "prior_source_archive": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_shared_vehicle_visibility_20261121_01\\source_before",
+    "state_contract": "VehiclePrediction stores immutable shared VehicleBelief references, current body WKB, common state digest, cutoff and source signatures. The same object is used by sensor-time VisibilityFrame and FrozenPlanningRequest.",
+    "legacy_contract": "If no V4 posterior exists, derive one unconditioned state using the same model. Both old helper APIs now delegate to this model; no independent collision/occluder parameter fallback.",
+    "projection_geometry": "Current body bytes are shared exactly. Future occupancies propagate the same frozen state. Each disconnected/concave/holed body is shadowed through a verified convex-piece cover. Failed coverage falls back outward per component, with counts; lower-dimensional components are padded outward and checked, never discarded.",
+    "negative_evidence": "Preserve raw predicted shadows, model visibility, actual current empty evidence and sensor unknown as separate geometries. _filter clears only entire eligible bicycle cells covered by certified current empty evidence, protecting measured-bike neighborhoods. Current depth emptiness is not vetoed by an outer predicted shadow; sensor unknown is not cleared merely by missing known occluders.",
+    "between_sensor_frames": "VisibilityFrame remains an immutable historical sensor-time record. Current vehicle forecasts advance with the same shared model; no new negative evidence is applied between sensor ticks.",
+    "scope_unchanged": [
+      "V4 shared depth/semantic sensing rules",
+      "all kinematic bounds",
+      "vehicle posterior update/filter algorithm",
+      "identified bicycle V2 tube",
+      "independent A_star.plan_openloop",
+      "controller/backup/recovery policy",
+      "R0/B04/cruise/physical parameters"
+    ],
+    "new_sensor_channel_added_in_this_revision": false,
+    "new_full_em_frs_closed_loop_done": false
+  },
+  "shared_vehicle_v5_validation_records": {
+    "unit_tests": 223,
+    "new_shared_state_shadow_tests": 24,
+    "skipped": 0,
+    "unit_summary": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_shared_vehicle_visibility_20261121_01\\unit_summary.json",
+    "replay_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_shared_vehicle_visibility_20261121_01\\replay_summary.json",
+    "replayed_public_sensor_frames": 502,
+    "current_vehicle_body_consistency_checks": 928,
+    "state_object_mismatches": 0,
+    "current_body_byte_mismatches": 0,
+    "nonconvex_body_projections": 810,
+    "outer_cover_fallbacks": 1,
+    "degenerate_components_enclosed": 6,
+    "all_geometry_valid": true,
+    "v4_vehicle_posteriors_unchanged_at_checkpoints": true,
+    "checkpoint_wait_and_0p25m_start_passed": true,
+    "prior_historical_files_unchanged": 475,
+    "new_full_em_frs_closed_loop_done": false
+  },
+  "outer_segment_cover_revision": {
+    "version": "SIXIAN_SHARED_VEHICLE_STATE_V6_OUTER_SEGMENT_COVER",
+    "parameter_file": "hidden_model_frozen_v6.json",
+    "prior_manifest_sha256": "ca938adc91a82a37e4be1d1e0f009312cb574fcfc85b35f01526b33d408587e3",
+    "archived_failed_run": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_release_gate_and_three_methods_20261121_01\\attempt1_geometry_union_failure",
+    "mathematical_scope": "Convex coverage of both endpoint copies encloses every segment translation. Check valid source and endpoint inclusion, merge only touching/nearby covers and check containment again; conservative concavity filling is possible.",
+    "unit_tests": 228,
+    "new_outer_cover_tests": 5,
+    "acceptance_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_release_gate_and_three_methods_20261121_01\\release_gate_validation.json",
+    "common_experiment_retry_not_yet_completed": true
+  },
+  "outer_affine_cover_revision": {
+    "version": "SIXIAN_SHARED_VEHICLE_STATE_V7_OUTER_AFFINE_COVER",
+    "parameter_file": "hidden_model_frozen_v7.json",
+    "prior_manifest_sha256": "687769706e04273988705bdbab26eea26ad17b2e359c0b2c8d877290b646d114",
+    "archived_failed_runs": [
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_release_gate_and_three_methods_20261121_01\\attempt1_geometry_union_failure",
+      "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_release_gate_and_three_methods_20261121_01\\attempt2_numeric_affine_failure"
+    ],
+    "mathematical_scope": "Convex coverage of both endpoint copies encloses every segment translation. Check valid source and endpoint inclusion, merge only touching/nearby covers and check containment again; conservative concavity filling is possible.",
+    "unit_tests": 230,
+    "new_outer_cover_tests": 7,
+    "acceptance_report": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_release_gate_and_three_methods_20261121_01\\release_gate_validation.json",
+    "full_control_prefix_forecasts": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\outputs\\sixian_frs_release_gate_and_three_methods_20261121_01\\control_prefix_forecast_validation.json",
+    "common_experiment_retry_not_yet_completed": true
+  },
+  "bicycle_posterior_revision": {
+    "model": "PERSISTENT_BOUNDED_TURN_BICYCLE_POSTERIOR_V1",
+    "record": "hidden_model_frozen_v8.json",
+    "previous_records_unchanged": true,
+    "scope": "Persistent identified-bicycle posterior from actual positives and certified whole-body negative observations; fixed-cutoff prediction consumes the same state",
+    "FRS_search_or_backup_gate_changed": false,
+    "physical_or_sensor_bounds_changed": false,
+    "closed_loop_validated": false,
+    "evidence": "outputs/bicycle_posterior_implementation_20261128_01",
+    "provenance_refresh": "Current module hashes include previously authorized0.1s default; historical records and snapshots are preserved."
+  }
+}

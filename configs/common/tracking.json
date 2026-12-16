@@ -1,0 +1,23 @@
+{
+  "v_des": 2.0,
+  "v_creep": 1.0,
+  "high_belief_threshold": 0.6,
+  "exit_creep_belief": 0.3,
+  "explicit_vru_participant_id": "synthetic_vru",
+  "explicit_prediction_horizon": 4.0,
+  "explicit_prediction_dt": 0.1,
+  "explicit_conflict_distance": 3.0,
+  "explicit_hard_stop_distance": 1.8,
+  "explicit_caution_distance": 8.0,
+  "explicit_clear_distance": 6.0,
+  "explicit_clear_predicted_distance": 6.0,
+  "explicit_closing_speed_threshold": 0.2,
+  "explicit_require_clearance_for_pass": true,
+  "explicit_clear_confirmation_steps": 2,
+  "explicit_clear_hold_time": 1.8,
+  "explicit_clear_recovery_accel": 0.8,
+  "explicit_clear_target_speed": 3.0,
+  "v_free": 2.0,
+  "explicit_vru_hard_distance": null,
+  "explicit_vru_caution_distance": null
+}

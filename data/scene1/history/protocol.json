@@ -1,0 +1,40 @@
+{
+  "entry_policy": {
+    "mode": "THREE_METHOD_CAUSAL_COMMON_ENTRY_V1",
+    "first_static_conflict_station_m": 144.0,
+    "local_geometry_window_m": 6.0,
+    "crossing_geometric_speed_mps": 12.5,
+    "reference_speed_mps": 12.5,
+    "comfortable_deceleration_mps2": 2.0,
+    "jerk_mps3": 5.0,
+    "reaction_time_s": 0.2,
+    "margin_m": 5.0,
+    "nominal_braking_preview_m": 7.5,
+    "entry_station_m": 109.16254585996307,
+    "entry_xy_m": [
+      68.86796070691543,
+      11.389260071141466
+    ],
+    "basis": "Static hypothetical crossing stations + static R0 curvature + declared feedback limits; no actor future",
+    "previous_two_method_static_entry_station_m": 136.5,
+    "frs_static_full_stop_entry_station_m": 109.16254585996307,
+    "frs_static_stop_preview_m": 34.837454140036925,
+    "frs_physical_deceleration_mps2": 5.0,
+    "frs_normal_jerk_mps3": 5.0,
+    "frs_nominal_lookahead_s": 3.0,
+    "frs_braking_backup_s": 5.0,
+    "sensing_gate_period_s": 0.04,
+    "gate_rule": "Earliest existing Full/explicit/static gate OR fixed-cutoff FRS rejection of the common normal policy/backup. Search failures never trigger entry."
+  },
+  "reference_speed_mps": 12.5,
+  "replanning_period_s": 0.1,
+  "common_planning_period_s": 0.2,
+  "sensing_period_s": 0.04,
+  "control_step_s": 0.01,
+  "offline_simulation": true,
+  "intersection_task_mode": "B04_PASS_THROUGH_V1",
+  "method_names": [
+    "Full cruise pilot"
+  ],
+  "source_prefix": "Fresh native common approach, truncated at first original causal three-method entry gate"
+}

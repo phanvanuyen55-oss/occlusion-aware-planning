@@ -1,0 +1,71 @@
+{
+  "schema": "SIXIAN_HIDDEN_FRS_FROZEN_V4",
+  "parameters": {
+    "bicycle": {
+      "minimum_length_m": 1.6,
+      "maximum_length_m": 2.2,
+      "minimum_width_m": 0.45,
+      "maximum_width_m": 0.85,
+      "maximum_speed_mps": 8.0,
+      "maximum_acceleration_mps2": 2.0,
+      "maximum_deceleration_mps2": 4.0,
+      "lateral_center_bound_m": 0.65,
+      "measured_position_error_m": 0.25,
+      "measured_speed_error_mps": 0.25
+    },
+    "observed_motion": {
+      "measured_body_yaw_error_rad": 0.17453292519943295,
+      "measured_velocity_heading_error_rad": 0.17453292519943295,
+      "maximum_body_velocity_angle_rad": 0.2617993877991494,
+      "minimum_direction_speed_mps": 1.0,
+      "maximum_yaw_rate_rad_s": 0.6,
+      "maximum_curvature_per_m": 0.25,
+      "maximum_lateral_acceleration_mps2": 2.0,
+      "integration_step_s": 0.02,
+      "support_directions": 32,
+      "history_window_s": 1.0
+    },
+    "maximum_future_horizon_s": 5.0,
+    "visibility_cell_m": 0.5,
+    "phase_velocity_slice_mps": 1.0,
+    "frs_speed_cells": 6,
+    "geometry_guard_m": 1e-06,
+    "occluder_maximum_speed_mps": 22.0,
+    "occluder_maximum_acceleration_mps2": 3.0,
+    "occluder_maximum_deceleration_mps2": 5.0,
+    "occluder_measured_speed_error_mps": 0.25,
+    "occluder_lateral_velocity_bound_mps": 0.1,
+    "occluder_heading_error_rad": 0.0,
+    "occluder_direction_speed_threshold_mps": 0.5,
+    "occluder_support_directions": 64,
+    "occluder_position_error_m": 0.2,
+    "stale_track_age_s": 4.0
+  },
+  "prior_model_file": "hidden_model_frozen_v3.json",
+  "prior_model_sha256": "cec90ab6645234e0ed22bfc3c0180dd7fe64611989e1e3063cb1e30daf5fa73c",
+  "revision_scope": "Current-frame continuous depth-free channel shared by Full/EM/FRS; persistent set-valued car/truck/bus prediction and measurement conditioning. No original planning/recovery-policy retuning.",
+  "free_space_model": "IDEAL_CONTINUOUS_DEPTH_SHARED_OPACITY_V1",
+  "sensor_assumptions": [
+    "Same range/FOV/origin/opacity and any-eligible-contour detections as existing simulation.",
+    "Continuous ideal geometric depth is a NEW public sensor output, applied equally to every method; it is not inferred from missing detections or interpolation of finite beams.",
+    "No detector misses/noise beyond conservative geometric guards; no unknown static buildings or foliage are supplied by this simulation.",
+    "Output includes only current coverage and conservative empty-region polygons, timestamp, sensor pose and model signature; no actor identity, hidden pose, velocity or future state.",
+    "Measured nonopaque occupied returns are excluded from the empty region; no undetected nonopaque truth is exposed."
+  ],
+  "vehicle_filter": {
+    "state": "XY centre set (holes/disconnected branches retained) x nonnegative speed interval; fixed last measured direction/optional V3 heading cone, fixed measured OBB.",
+    "update": "Outer propagation of prior -> intersection with compatible positive position/speed measurements -> remove centres where any of nine fixed OBB body points lies in certified free space.",
+    "outer_relaxations": "Position/speed/heading correlations are relaxed outwards. Centre/corners/edge-midpoint witnesses form an INNER approximation of the forbidden-centre region. Unwitnessed body intersections may remain conservative.",
+    "propagation": "Analytic longitudinal travel bounds, speed clipping, heading-cone and lateral drift enclosure. Exact polygon+segment extrusion including hole boundaries; no whole-set convex-hull reconstruction.",
+    "negative_evidence": "Only actual current sensor frames can contract. Missing depth fields or skipped sensor frames add no empty-space evidence. Past contractions persist through future propagation. Forbidden-centre regions are never outer-buffered or convexified: exclusions require actual contained body-point witnesses.",
+    "contradiction": "An empty posterior or incompatible new positive measurement raises before committing world/history; never silently expire a tracked vehicle or fabricate a safe state.",
+    "prediction": "Conditioned posterior body tubes are used for explicit vehicle occupancy and visibility fallback. Requested larger vehicle bounds require a new freeze.",
+    "known_bicycle_scope": "The identified/lost bicycle V2 motion tube is unchanged; anonymous hidden hypotheses use the new actual empty-space evidence.",
+    "geometry_regularization": "Numerical vertex growth is reduced only on valid polygons: simplify at the existing1e-6m guard, offset outwards by2/4/8guards, then verify the candidate covers the entire unsimplified set. If none covers, retain the original. Disconnected components and large holes are not replaced with one convex hull."
+  },
+  "visibility": "Actual depth-free evidence certifies current free space independently of uncertain-body shadows. Outside car-drivable map can be certified by this sensor; outside range/FOV/behind a hit remains unknown.",
+  "causality": "New immutable evidence and vehicle posterior geometry participate in frozen-request hashes. Forecast actions cannot shrink sets using hypothetical future observations.",
+  "comparison": "Same generator and public input field for all three branches. Algorithms may use the field differently. A fresh common entry and complete three-method rerun are required for new performance claims.",
+  "frozen_before_free_space_filter_validation": true,
+  "new_closed_loop_comparison_done": false
+}

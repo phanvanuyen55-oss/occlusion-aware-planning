@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "scene1/history/common/inputs.jsonl.gz",
+      "bytes": 1644793,
+      "sha256": "f38656525543fa3ff9a50038ca8daa5e88b8fdedb573cdf0d554b6387f3fa0bc"
+    },
+    {
+      "path": "scene1/history/common/static_reference.json",
+      "bytes": 37086,
+      "sha256": "3320d1856c32745d9c126772de24290409b02b8b861a6184a1a474b715252c32"
+    },
+    {
+      "path": "scene1/history/frozen_task.json",
+      "bytes": 49652,
+      "sha256": "e644e82b86f70ecb90eaf09a58032e470e253ffe8f4527f276ec1e875a558ec0"
+    },
+    {
+      "path": "scene1/history/full_initialization.json",
+      "bytes": 146587,
+      "sha256": "ae0426ba76876cc82e80986fbbd956e2748eedafbc7cdcb36f63abab3d45928b"
+    },
+    {
+      "path": "scene1/history/handover.json",
+      "bytes": 39323,
+      "sha256": "30828149af248f6904239a4fc67b2be543506c870daf04a00a6c9848b8949bac"
+    },
+    {
+      "path": "scene1/history/hypothetical_paths.json",
+      "bytes": 8943,
+      "sha256": "1a09d3af6f8f8b648a4dd5229d429090669e2a945b7950c947a9f79b940bd197"
+    },
+    {
+      "path": "scene1/history/prepared_prefix.json.gz",
+      "bytes": 479069,
+      "sha256": "b7de95b1fdb842830d1a6d075c9a38082669a6e18c2e79f5b1184ca5a9b6528b"
+    },
+    {
+      "path": "scene1/history/protocol.json",
+      "bytes": 1578,
+      "sha256": "3cb91099885bc4e9bc332e8b69bb19e3e2d80ef661eb97f8dcdb44b15aba342e"
+    },
+    {
+      "path": "scene1/history/risk_config.json",
+      "bytes": 2943,
+      "sha256": "37aa9fd03e505dc20dc84a736d11b3666d05045ba0a64aae52a1a27e7700ecc1"
+    },
+    {
+      "path": "scene1/scene/ancillary_geometry_full.geojson",
+      "bytes": 541515,
+      "sha256": "454aeec8dd3e92473db21438ed7f5168fd8b37b75c2375676cd49550fafbbafb"
+    },
+    {
+      "path": "scene1/scene/assumptions.json",
+      "bytes": 1402,
+      "sha256": "e62e5d3c8e77d6f26a794f98310d382fa7e78f8d0dd34f22b5cd9606bcbc78c0"
+    },
+    {
+      "path": "scene1/scene/CHN_SixianFullMap-1_scene.xml",
+      "bytes": 1756372,
+      "sha256": "7ab4f2907825c4b3fce81c67e23bee9de7e5f6f525c4962e8f8cfe94effefa5e"
+    },
+    {
+      "path": "scene1/scene/inferred_states.csv",
+      "bytes": 207548,
+      "sha256": "d9c2e70770052070e0507b0950dafe748a820aae5a083581d444e21f5c0a6abd"
+    },
+    {
+      "path": "scene2/background_states.json",
+      "bytes": 1980848,
+      "sha256": "327b8bb25a1bb3e6cbfa8f28f8094b0cf9fdcc470cad962f02c2beaa58a8b1c8"
+    },
+    {
+      "path": "scene2/corridor.geojson",
+      "bytes": 43464,
+      "sha256": "6e98ace899c54a7a9d08db7bb04e66834f7dd49d76f539a670246de24845ac4d"
+    },
+    {
+      "path": "scene2/corridor_provenance.json",
+      "bytes": 1080,
+      "sha256": "782ddf915ed3d270848776167d71eb96758c2a292397a9731008ac785e2d28d9"
+    },
+    {
+      "path": "scene2/frozen_task.json",
+      "bytes": 21579,
+      "sha256": "1cb4a7df314ae9d7f37692fb8466b6fef08bc10374c491a543b01c6d40515dff"
+    },
+    {
+      "path": "scene2/hocbf_request.json",
+      "bytes": 328,
+      "sha256": "72f6a86f1798bd7fafc7c5db43f9f677fcbdbd0475d86ed92acdaaf212a08afe"
+    },
+    {
+      "path": "scene2/hypothetical_paths.json",
+      "bytes": 5791,
+      "sha256": "e08505ea3d8ffdb949aa92a6fcac7432eaaedec5a65c042a81a1ab2a6a2e8ca8"
+    },
+    {
+      "path": "scene2/manifest.json",
+      "bytes": 5588,
+      "sha256": "f4fb574aa247d9ebd34b8ac2fc7c1354c9accc12a73067be608be75465ad24ee"
+    },
+    {
+      "path": "scene2/original_ego_reference_for_evaluation_only.json",
+      "bytes": 249625,
+      "sha256": "3c92635e35a60980f1fd8cd321e1e5e73222e1c6f61d6138c8f2e694670851ef"
+    },
+    {
+      "path": "scene2/protected_inputs.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    {
+      "path": "scene2/reference_path.json",
+      "bytes": 39050,
+      "sha256": "879ed66911eb75050e2e2de23e033fc5cc81e3ce4ddf1f53d6ecebc745bfc5c4"
+    },
+    {
+      "path": "scene2/risk_config.json",
+      "bytes": 2884,
+      "sha256": "cc18215de3180660e2b5db239802a79ee50c391cb842cb22d70adcaf6cdc1206"
+    },
+    {
+      "path": "scene2/status.json",
+      "bytes": 61,
+      "sha256": "6b4df2cfe3a4d0febcfcec821c0058bc586d0cfea050019ea9dd8a226838ad97"
+    },
+    {
+      "path": "scene2/worker_initialization.json",
+      "bytes": 67091,
+      "sha256": "8c28fb527b83b4869dd20cdc25679e0e5b8063cff3c882c4415e782e12c9d801"
+    }
+  ],
+  "total_files": 26,
+  "total_bytes": 7334204
+}

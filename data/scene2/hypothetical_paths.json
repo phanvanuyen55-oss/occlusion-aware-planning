@@ -1,0 +1,258 @@
+[
+  {
+    "path_id": "HYP01_plus",
+    "guide_station_m": 12.0,
+    "points": [
+      [
+        63.5,
+        2.0
+      ],
+      [
+        21.5,
+        2.0
+      ]
+    ],
+    "direction_rad": 3.141592653589793,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP01_minus",
+    "guide_station_m": 12.0,
+    "points": [
+      [
+        21.5,
+        2.0
+      ],
+      [
+        63.5,
+        2.0
+      ]
+    ],
+    "direction_rad": -0.0,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP02_plus",
+    "guide_station_m": 18.0,
+    "points": [
+      [
+        63.46487799625558,
+        8.835205075875116
+      ],
+      [
+        21.498127155972828,
+        7.1643298831611855
+      ]
+    ],
+    "direction_rad": -3.1017994096222745,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP02_minus",
+    "guide_station_m": 18.0,
+    "points": [
+      [
+        21.498127155972828,
+        7.1643298831611855
+      ],
+      [
+        63.46487799625558,
+        8.835205075875116
+      ]
+    ],
+    "direction_rad": 0.03979324396751894,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP03_plus",
+    "guide_station_m": 24.0,
+    "points": [
+      [
+        57.47999490027626,
+        26.533721436754732
+      ],
+      [
+        24.258643050592234,
+        0.8366052312445138
+      ]
+    ],
+    "direction_rad": -2.4832128564448848,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP03_minus",
+    "guide_station_m": 24.0,
+    "points": [
+      [
+        24.258643050592234,
+        0.8366052312445138
+      ],
+      [
+        57.47999490027626,
+        26.533721436754732
+      ]
+    ],
+    "direction_rad": 0.6583797971449087,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP04_plus",
+    "guide_station_m": 30.0,
+    "points": [
+      [
+        45.57906872699378,
+        35.70659934320024
+      ],
+      [
+        26.328969172051643,
+        -1.6221250808249827
+      ]
+    ],
+    "direction_rad": -2.0469180546843413,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP04_minus",
+    "guide_station_m": 30.0,
+    "points": [
+      [
+        26.328969172051643,
+        -1.6221250808249827
+      ],
+      [
+        45.57906872699378,
+        35.70659934320024
+      ]
+    ],
+    "direction_rad": 1.094674598905452,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP05_plus",
+    "guide_station_m": 36.0,
+    "points": [
+      [
+        32.79883670497923,
+        39.38961975408513
+      ],
+      [
+        27.571720153899243,
+        -2.2838400562237027
+      ]
+    ],
+    "direction_rad": -1.6955750257746884,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP05_minus",
+    "guide_station_m": 36.0,
+    "points": [
+      [
+        27.571720153899243,
+        -2.2838400562237027
+      ],
+      [
+        32.79883670497923,
+        39.38961975408513
+      ]
+    ],
+    "direction_rad": 1.446017627815105,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP06_plus",
+    "guide_station_m": 42.0,
+    "points": [
+      [
+        24.593526460073264,
+        39.93619506242599
+      ],
+      [
+        23.810281252715185,
+        -2.0565010518407263
+      ]
+    ],
+    "direction_rad": -1.5894461032987859,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP06_minus",
+    "guide_station_m": 42.0,
+    "points": [
+      [
+        23.810281252715185,
+        -2.0565010518407263
+      ],
+      [
+        24.593526460073264,
+        39.93619506242599
+      ]
+    ],
+    "direction_rad": 1.5521465502910072,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP07_plus",
+    "guide_station_m": 48.0,
+    "points": [
+      [
+        18.229830904325205,
+        39.98827038052292
+      ],
+      [
+        18.175001151504517,
+        -2.0116938301547513
+      ]
+    ],
+    "direction_rad": -1.57210179747096,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP07_minus",
+    "guide_station_m": 48.0,
+    "points": [
+      [
+        18.175001151504517,
+        -2.0116938301547513
+      ],
+      [
+        18.229830904325205,
+        39.98827038052292
+      ]
+    ],
+    "direction_rad": 1.5694908561188334,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP08_plus",
+    "guide_station_m": 54.0,
+    "points": [
+      [
+        11.34267153075264,
+        39.9006555674592
+      ],
+      [
+        13.066083878238402,
+        -2.0639706060280787
+      ]
+    ],
+    "direction_rad": -1.529751175619861,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  },
+  {
+    "path_id": "HYP08_minus",
+    "guide_station_m": 54.0,
+    "points": [
+      [
+        13.066083878238402,
+        -2.0639706060280787
+      ],
+      [
+        11.34267153075264,
+        39.9006555674592
+      ]
+    ],
+    "direction_rad": 1.6118414779699322,
+    "provenance": "ARTIFICIAL_TRANSVERSE_STATIC_GUIDE_HYPOTHESIS_NOT_VRU_TRUTH"
+  }
+]

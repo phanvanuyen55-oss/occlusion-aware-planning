@@ -1,0 +1,15 @@
+{
+  "designated_original_id": "722",
+  "hard_stop_distance_m": 1.8,
+  "parameters": {
+    "a_max": 3.0,
+    "a_min": -5.0,
+    "p1": 1.2,
+    "p2": 1.5,
+    "d_buffer": 2.0,
+    "w_slack": 100000.0,
+    "epsilon": 0.001
+  },
+  "maximum_acceleration_rate_mps3": 5.0,
+  "diagnostic_change_tolerance_mps2": 1e-06
+}

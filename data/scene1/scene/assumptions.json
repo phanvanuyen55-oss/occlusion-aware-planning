@@ -1,0 +1,23 @@
+{
+  "user_selected_policy": "依据现有标线、已确认车道和右侧通行规律推断，逐项标注假设",
+  "source_scope": "Entire original CAD road layers, four arms",
+  "direction": "Right-side traffic consistent with confirmed E06/E07 inbound and B04 outbound",
+  "motor_movements": "Inner incoming lane left+straight; outer straight+right. E06/E07 confirmed; other arms inferred",
+  "cycle_movements": "Each physical cycle approach has candidate left/straight/right links; NOT an assigned VRU trajectory or legal permission",
+  "cycle_virtual_corridor": "Keep original portal widths; taper inferred interior to2m over5m at either end to remain within CAD pavement and outside dividers",
+  "separators": "Wide curb-adjacent paired strips inferred green belts; narrow center bands excluded from travel with vegetation unknown",
+  "junction": "Virtual connectors are inferred corridors, never measured road paint or vehicle tracks",
+  "curb_join_S06": "Geometry inferred to close southeast curb; original layer remains ordinary solid marking",
+  "signals_and_priority": "UNKNOWN; no signal phases or legal priority invented",
+  "actual_VRU_exit": "UNKNOWN; no participant future path assigned",
+  "accuracy": "One user-confirmed working scale; not survey validated",
+  "old_ids_preserved": [
+    1001,
+    1002,
+    1011,
+    1012,
+    1101,
+    1201,
+    2001
+  ]
+}

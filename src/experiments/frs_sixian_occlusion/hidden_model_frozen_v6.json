@@ -1,0 +1,57 @@
+{
+  "schema": "SIXIAN_HIDDEN_FRS_FROZEN_V6",
+  "parameters": {
+    "bicycle": {
+      "minimum_length_m": 1.6,
+      "maximum_length_m": 2.2,
+      "minimum_width_m": 0.45,
+      "maximum_width_m": 0.85,
+      "maximum_speed_mps": 8.0,
+      "maximum_acceleration_mps2": 2.0,
+      "maximum_deceleration_mps2": 4.0,
+      "lateral_center_bound_m": 0.65,
+      "measured_position_error_m": 0.25,
+      "measured_speed_error_mps": 0.25
+    },
+    "observed_motion": {
+      "measured_body_yaw_error_rad": 0.17453292519943295,
+      "measured_velocity_heading_error_rad": 0.17453292519943295,
+      "maximum_body_velocity_angle_rad": 0.2617993877991494,
+      "minimum_direction_speed_mps": 1.0,
+      "maximum_yaw_rate_rad_s": 0.6,
+      "maximum_curvature_per_m": 0.25,
+      "maximum_lateral_acceleration_mps2": 2.0,
+      "integration_step_s": 0.02,
+      "support_directions": 32,
+      "history_window_s": 1.0
+    },
+    "maximum_future_horizon_s": 5.0,
+    "visibility_cell_m": 0.5,
+    "phase_velocity_slice_mps": 1.0,
+    "frs_speed_cells": 6,
+    "geometry_guard_m": 1e-06,
+    "occluder_maximum_speed_mps": 22.0,
+    "occluder_maximum_acceleration_mps2": 3.0,
+    "occluder_maximum_deceleration_mps2": 5.0,
+    "occluder_measured_speed_error_mps": 0.25,
+    "occluder_lateral_velocity_bound_mps": 0.1,
+    "occluder_heading_error_rad": 0.0,
+    "occluder_direction_speed_threshold_mps": 0.5,
+    "occluder_support_directions": 64,
+    "occluder_position_error_m": 0.2,
+    "stale_track_age_s": 4.0
+  },
+  "prior_model_file": "hidden_model_frozen_v5.json",
+  "prior_model_sha256": "8b0e615abd368729a2e3f4ce472290ef58db844667f687668cb930732ea3d245",
+  "vehicle_model": "SIXIAN_SHARED_VEHICLE_STATE_V6_OUTER_SEGMENT_COVER",
+  "revision_scope": "A numeric outer-enclosure fallback for a GEOS-invalid Minkowski segment-union during the fresh common-entry experiment. All V5 shared-state/sensor/hidden filtering behavior and dynamics bounds remain declared.",
+  "fallback_trigger": "Only when the exact union of valid segment-sweep input pieces raises or produces invalid geometry. Invalid source geometry still raises.",
+  "enclosure_proof": "For each source component A, a convex cover containing A and its translated copy A+d contains A+lambda*d for every lambda in[0,1]. Build from all endpoint coordinates, offset outward2*existing1e-6m guard, verify both endpoint inclusions. Merge only touching/numerically adjacent covers (distance<=4*guard), verifying containment again. Disjoint covers form a validated MultiPolygon.",
+  "limitations": [
+    "A fallback may conservatively fill a component concavity; no reachable point is dropped. It is never a shrinking make_valid/buffer0 repair.",
+    "Counters record failed exact unions and verified outer covers. Both occlusion and collision continue to share the same resulting state and projection model.",
+    "V3 fixed-direction and V4 ideal depth assumptions remain engineering assumptions."
+  ],
+  "dynamics_or_sensor_parameters_changed": false,
+  "frozen_before_corrected_rerun": true
+}

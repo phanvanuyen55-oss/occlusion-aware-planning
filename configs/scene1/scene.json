@@ -1,0 +1,92 @@
+{
+  "scene_root": "scene",
+  "xml": "CHN_SixianFullMap-1_scene.xml",
+  "csv": "inferred_states.csv",
+  "ancillary": "ancillary_geometry_full.geojson",
+  "expected_sha256": {
+    "xml": "7ab4f2907825c4b3fce81c67e23bee9de7e5f6f525c4962e8f8cfe94effefa5e",
+    "csv": "d9c2e70770052070e0507b0950dafe748a820aae5a083581d444e21f5c0a6abd"
+  },
+  "template": "resources/templates/base/full/closed_loop/full",
+  "takeover_s": 0.0,
+  "history_duration_s": 0.0,
+  "deadline_s": 20.0,
+  "route_lanelet_ids": [
+    1001,
+    1002,
+    1101,
+    1201
+  ],
+  "goal_distance_into_exit_m": 15.0,
+  "ego_speed_domain_mps": 22.0,
+  "reference_speed_mps": 12.5,
+  "source_dt_s": 0.04,
+  "planning_period_s": 0.2,
+  "control_step_s": 0.01,
+  "xml_rounding_tolerance": 1.5e-06,
+  "observation_model": "INHERITED_360_SECTOR_UNION_50M_VEHICLE_ONLY_2D_OCCLUSION",
+  "scope": "SIXIAN_REFERENCE_13MPS_VISIBILITY_TIMING_VARIANT_INITIAL_SPEED_PRESERVED_20261120",
+  "background_continuation": {
+    "model": "LAST_RECORDED_STATE_CV_FIXED_YAW",
+    "end_time_s": 20.0,
+    "basis": "User requested 0-20s. Recorded reconstruction ends9.12s; only backgrounds5002/5003/5004 extend to20s at last vx/vy and fixed yaw. Explicit synthetic10.88s continuation, not measured truth. R0 is not extended."
+  },
+  "expected_lanelet_count": 60,
+  "map_provenance": "assumptions.json",
+  "goal_max_arrival_speed_mps": 22.0,
+  "generate_figures": false,
+  "route_speed_profile": {
+    "enabled": true,
+    "mode": "CURVATURE_DISTANCE_JERK_QP_V1",
+    "horizon_s": 12.0,
+    "comfortable_deceleration_mps2": 2.0,
+    "speed_weight": 10.0,
+    "acceleration_weight": 1.0,
+    "jerk_weight": 2.0,
+    "terminal_acceleration_weight": 20.0,
+    "maximum_geometry_iterations": 16,
+    "geometry_speed_tolerance_mps": 0.001,
+    "spatial_guard_m": 0.5
+  },
+  "explicit_clearance_release": {
+    "enabled": true,
+    "mode": "CHECKED_PLAN_CV_CLEARANCE_ABSOLUTE_TIME_V1",
+    "sample_step_s": 0.1,
+    "minimum_plan_horizon_s": 2.5,
+    "minimum_current_distance_m": 9.0,
+    "minimum_predicted_center_distance_m": 6.0,
+    "minimum_predicted_outline_gap_m": 3.0,
+    "maximum_tracking_position_error_m": 0.5,
+    "maximum_tracking_speed_error_mps": 0.5,
+    "maximum_tracking_heading_error_rad": 0.08726646259971647,
+    "maximum_target_age_s": 0.5
+  },
+  "hard_corridor": {
+    "mode": "CAD_JUNCTION_AND_CONFIRMED_ARMS_V1",
+    "geometry": "corridor_v2/hard_drivable_area.geojson",
+    "junction": "corridor_v2/junction_public_area.geojson",
+    "provenance": "corridor_v2/provenance.json",
+    "expected_sha256": {
+      "geometry": "4a1f6ab51b523342608fa24a4e3bf7e32ad780f3feaebd7bfdc9ae8a83449844",
+      "junction": "599b4e9644c11092606f5855a041cd6bd626b7ed3905f95b167b9fe978d2e2b8",
+      "provenance": "1183b3490333c798de1fa1a07ca5b1a9dabff3a986e457f4f1ff97e7a34378c0"
+    }
+  },
+  "backup_speed_policy": {
+    "enabled": true,
+    "mode": "VALID_CONFLICT_REFERENCE_BLEND_V1",
+    "maximum_target_age_s": 0.5
+  },
+  "method": "full",
+  "soft_reference_route": {
+    "mode": "FROZEN_XY_REFERENCE_V1",
+    "geometry": "soft_route_r0_v1/route.json",
+    "provenance": "soft_route_r0_v1/provenance.json",
+    "expected_sha256": {
+      "geometry": "9acdaecb9b27d386c7c6596c25356423683a906e63a6014a005aa549a69021c9",
+      "provenance": "2618ad9273b77c389d75f4d21e4df99952a37ac4503c30481a0b3d81b3e9e315"
+    }
+  },
+  "intersection_task_mode": "B04_PASS_THROUGH_V1",
+  "reference_verification_reserve_s": 0.1
+}

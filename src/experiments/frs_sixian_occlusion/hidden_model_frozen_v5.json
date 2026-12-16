@@ -1,0 +1,80 @@
+{
+  "schema": "SIXIAN_HIDDEN_FRS_FROZEN_V5",
+  "parameters": {
+    "bicycle": {
+      "minimum_length_m": 1.6,
+      "maximum_length_m": 2.2,
+      "minimum_width_m": 0.45,
+      "maximum_width_m": 0.85,
+      "maximum_speed_mps": 8.0,
+      "maximum_acceleration_mps2": 2.0,
+      "maximum_deceleration_mps2": 4.0,
+      "lateral_center_bound_m": 0.65,
+      "measured_position_error_m": 0.25,
+      "measured_speed_error_mps": 0.25
+    },
+    "observed_motion": {
+      "measured_body_yaw_error_rad": 0.17453292519943295,
+      "measured_velocity_heading_error_rad": 0.17453292519943295,
+      "maximum_body_velocity_angle_rad": 0.2617993877991494,
+      "minimum_direction_speed_mps": 1.0,
+      "maximum_yaw_rate_rad_s": 0.6,
+      "maximum_curvature_per_m": 0.25,
+      "maximum_lateral_acceleration_mps2": 2.0,
+      "integration_step_s": 0.02,
+      "support_directions": 32,
+      "history_window_s": 1.0
+    },
+    "maximum_future_horizon_s": 5.0,
+    "visibility_cell_m": 0.5,
+    "phase_velocity_slice_mps": 1.0,
+    "frs_speed_cells": 6,
+    "geometry_guard_m": 1e-06,
+    "occluder_maximum_speed_mps": 22.0,
+    "occluder_maximum_acceleration_mps2": 3.0,
+    "occluder_maximum_deceleration_mps2": 5.0,
+    "occluder_measured_speed_error_mps": 0.25,
+    "occluder_lateral_velocity_bound_mps": 0.1,
+    "occluder_heading_error_rad": 0.0,
+    "occluder_direction_speed_threshold_mps": 0.5,
+    "occluder_support_directions": 64,
+    "occluder_position_error_m": 0.2,
+    "stale_track_age_s": 4.0
+  },
+  "prior_model_file": "hidden_model_frozen_v4.json",
+  "prior_model_sha256": "0082b66dc9db4079c45cd955394f857ac2f46e37d5bfeb8b975fd348a1a7d6c4",
+  "revision_scope": "One frozen vehicle state for shadow and collision projections; explicit posterior -> shadow recomputation -> anonymous hidden filtering. Retain the V4 shared current-depth sensor and all dynamics bounds.",
+  "vehicle_model": "SIXIAN_SHARED_VEHICLE_STATE_V5",
+  "update_order": [
+    "validate legal current packet",
+    "propagate/condition persistent VehicleBelief sets",
+    "freeze one VehiclePrediction snapshot",
+    "project current vehicle bodies and shadows",
+    "filter anonymous bicycle phase sets using certified current emptiness",
+    "bind the same VehiclePrediction into the planning request"
+  ],
+  "state_sharing": [
+    "Conditioned VehicleBelief objects are reused by identity, not rebuilt from last detections.",
+    "Legacy packets without depth use one unconditioned state under the same V3 motion model; no separate collision/occlusion fallback assumptions.",
+    "Current body WKB and common state SHA256 are available on both visibility and collision paths; future occupancies propagate that exact frozen state.",
+    "A planning request asking for bounds larger than the common model is rejected; it never silently switches models."
+  ],
+  "shadow_geometry": "Union of conservative convex-piece shadows. Constrained triangulation preserves nonconvex branches/holes; coverage is verified separately. On a failed cover check use an enclosing hull of that component only and record fallback. Never hull all disconnected branches. Valid mixed/nested geometry collections retain every line/point component using a2*existing-guard outward enclosure with explicit coverage validation; padding counts are recorded.",
+  "negative_evidence": [
+    "Predicted vehicle shadows, model-visible region, observed free region and sensor-unknown region are distinct fields.",
+    "When current depth evidence exists, certified empty space is the measured free region, even if an outer vehicle shadow overlaps it. Sensor-unknown regions are not cleared merely because no known vehicle explains them.",
+    "Without a depth channel, retain legacy mapped visibility plus ideal semantic-detection absence rules.",
+    "Only sensor ticks filter anonymous bicycle phase sets; between ticks the prior measurement VisibilityFrame remains historical and current vehicle forecasts advance with the same shared dynamics. No future observation is assumed.",
+    "Entire possible bicycle body cell must be covered by certified empty evidence; detected bicycle neighborhoods are protected and unrelated hypotheses are not identity-deleted."
+  ],
+  "sensor_change_in_this_revision": false,
+  "dynamics_parameter_change_in_this_revision": false,
+  "limitations": [
+    "V3 fixed last vehicle direction and V4 ideal continuous-depth assumptions remain engineering assumptions.",
+    "Position/speed correlations and finite body-probe compatibility are conservative outer relaxations.",
+    "Observed/lost identified bicycle V2 tube and planning/recovery policies are unchanged.",
+    "Geometry/sample replay checks do not establish closed-loop passage or universal physical safety."
+  ],
+  "frozen_before_shared_state_validation": true,
+  "new_closed_loop_comparison_done": false
+}

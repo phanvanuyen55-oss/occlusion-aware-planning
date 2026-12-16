@@ -1,0 +1,60 @@
+{
+  "outer_curb_chain": [
+    "BC5",
+    "-BC7",
+    "-BC4",
+    "BDD",
+    "-BDF",
+    "-BDE",
+    "BDA",
+    "-BDC",
+    "-BDB",
+    "-BC2",
+    "BC1",
+    "-BCD",
+    "-BCC",
+    "-BCB"
+  ],
+  "islands": {
+    "west_divider": [
+      "BC8",
+      "BC9",
+      "BCA",
+      "-BCF",
+      "-BCE"
+    ],
+    "south_central": [
+      "BD3",
+      "-BD5",
+      "-BD4"
+    ],
+    "north_central": [
+      "BD2",
+      "BD6",
+      "-BD1"
+    ],
+    "south_west": [
+      "BD8",
+      "-BD9",
+      "-BD7"
+    ],
+    "south_east": [
+      "BE0",
+      "-BE2",
+      "-BE1"
+    ],
+    "north_west": [
+      "BE4",
+      "BE5",
+      "-BE3"
+    ],
+    "north_east": [
+      "BE7",
+      "BE8",
+      "-BE6"
+    ]
+  },
+  "external_closures": "Join finite CAD road-arm endpoints at outer map bounds; join BC2/BC1 collinear opening north of all ego motion.",
+  "no_dynamic_state_or_trajectory_used": true,
+  "source": "D:\\Desktop\\桌面\\代码\\新建文件夹\\1\\experiments\\sues251552\\geometry\\road_geometry.geojson"
+}

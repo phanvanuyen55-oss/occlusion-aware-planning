@@ -1,0 +1,32 @@
+{
+  "mode": "CAD_JUNCTION_AND_CONFIRMED_ARMS_V1",
+  "units": "m",
+  "reference": "EXISTING_LOCAL_METRE_COORDINATES",
+  "hard_boundary_basis": "Static CAD road surface minus excluded bands; central junction plus confirmed E06 and B04 arms",
+  "virtual_connector_1101": "SOFT_ROUTE_GUIDE_ONLY",
+  "dynamic_actor_input": false,
+  "static_source_sha256": {
+    "full_map/output/road_surface.geojson": "e823e1a9709528b038675e6a71f235b16ac4da80bc80b55cad10aa0f1b1ad0ae",
+    "full_map/output/all_road_strips.geojson": "53ed13f526acba5de98e0d74c6236583a7fb35fd6cb75a2e53858a6aea18c688",
+    "full_map/output/lanelet_geometry.json": "28efe35e06a57fc7711d9f16cc0719e176103686e5b57c06ef6af2ae40651493",
+    "full_map/output/assumptions.json": "e62e5d3c8e77d6f26a794f98310d382fa7e78f8d0dd34f22b5cd9606bcbc78c0"
+  },
+  "arm_strip_ids": [
+    "E06",
+    "B04"
+  ],
+  "excluded_kinds": [
+    "green",
+    "separator"
+  ],
+  "junction_rule": "Connected residual component carrying the declared static1101 guide, after all36 CAD arm strips are subtracted",
+  "centreline_policy": "Original static1001->1002->1101->1201 reference retained to isolate the hard-domain correction",
+  "assumptions": [
+    "CAD outer curb S06 join remains inferred as in full_map/assumptions.json",
+    "Unmarked central road surface is shared junction pavement; traffic priority/signal phases are not asserted",
+    "Other arm channels remain outside the ego hard domain; E06/B04 intent is user-confirmed"
+  ],
+  "no_R0_or_VRU_trajectory_read": true,
+  "hard_area_m2": 3646.834681999998,
+  "junction_area_m2": 2866.80027667045
+}

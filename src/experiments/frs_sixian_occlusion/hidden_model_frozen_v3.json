@@ -1,0 +1,215 @@
+{
+  "schema": "SIXIAN_HIDDEN_FRS_FROZEN_V3",
+  "parameters": {
+    "bicycle": {
+      "minimum_length_m": 1.6,
+      "maximum_length_m": 2.2,
+      "minimum_width_m": 0.45,
+      "maximum_width_m": 0.85,
+      "maximum_speed_mps": 8.0,
+      "maximum_acceleration_mps2": 2.0,
+      "maximum_deceleration_mps2": 4.0,
+      "lateral_center_bound_m": 0.65,
+      "measured_position_error_m": 0.25,
+      "measured_speed_error_mps": 0.25
+    },
+    "observed_motion": {
+      "measured_body_yaw_error_rad": 0.17453292519943295,
+      "measured_velocity_heading_error_rad": 0.17453292519943295,
+      "maximum_body_velocity_angle_rad": 0.2617993877991494,
+      "minimum_direction_speed_mps": 1.0,
+      "maximum_yaw_rate_rad_s": 0.6,
+      "maximum_curvature_per_m": 0.25,
+      "maximum_lateral_acceleration_mps2": 2.0,
+      "integration_step_s": 0.02,
+      "support_directions": 32,
+      "history_window_s": 1.0
+    },
+    "maximum_future_horizon_s": 5.0,
+    "visibility_cell_m": 0.5,
+    "phase_velocity_slice_mps": 1.0,
+    "frs_speed_cells": 6,
+    "geometry_guard_m": 1e-06,
+    "occluder_maximum_speed_mps": 22.0,
+    "occluder_maximum_acceleration_mps2": 3.0,
+    "occluder_maximum_deceleration_mps2": 5.0,
+    "occluder_measured_speed_error_mps": 0.25,
+    "occluder_lateral_velocity_bound_mps": 0.1,
+    "occluder_heading_error_rad": 0.0,
+    "occluder_direction_speed_threshold_mps": 0.5,
+    "occluder_support_directions": 64,
+    "occluder_position_error_m": 0.2,
+    "stale_track_age_s": 4.0
+  },
+  "motion_model": {
+    "anonymous": "Nonnegative bounded-speed double integrator on each declared straight crossing corridor; both directions separate; unknown initial speed [0,vmax].",
+    "observed": "Bounded-turn unicycle outer support tube; measured velocity/body-yaw intervals and actual past headings; curvature, yaw-rate and lateral-acceleration limits; all compatible directions/branches retained, no guide association or map clipping.",
+    "open_boundary": "Unknown upstream arrivals retained beyond original guide endpoints, based on 5s*vmax plus body and numerical margin.",
+    "outside_map": "Uncertified, retained.",
+    "body": "Maximum size circumradius; all body yaws enclosed.",
+    "negative_evidence": "Ideal geometric sensing only; entire possible body envelope must be inside mapped, in-range, in-FOV space clear of all causal vehicle shadows.",
+    "identity": "Anonymous sets are not consumed by detections; known targets remain separate, including stale tracks.",
+    "history": "At most1s of actual measurements ending at each target last measurement; retained for stale targets; full frozen history participates in request digest.",
+    "occluder": "Currently measured exact OBB+position margin unchanged. Lost vehicles: motion heading fixed to last measured velocity direction above0.5m/s, otherwise body yaw; optional constant heading-error cone; nonnegative bounded speed, independent acceleration/braking, bounded lateral drift, fixed measured body yaw; no age cutoff."
+  },
+  "parameter_basis": {
+    "maximum_speed_mps": "8m/s is an engineering assumption (28.8km/h), not a legal or universal physical maximum. Sensitivity includes 25/3.6 and 10m/s.",
+    "length_width_ranges": "Engineering assumptions, not attributed to a standard; enclosed sizes 1.6-2.2m by 0.45-0.85m. Sensitivity includes larger and smaller envelopes.",
+    "acceleration_deceleration": "Engineering assumptions +2/-4m/s2; sensitivity +1,+3 and braking2,6m/s2.",
+    "lateral_error_and_measurement_error": "Engineering assumptions; lateral centre corridor +/-0.65m, observed position error0.25m, speed error0.25m/s.",
+    "occluders": "Nominal speed22m/s,+3/-5m/s2,speed error0.25m/s,lateral rate0.1m/s and fixed heading follow the existing explicit-vehicle collision model assumptions. Position error0.2m is preserved from the occlusion model. These are engineering assumptions, not a legal or universal vehicle bound.",
+    "observed_turning": "Engineering assumptions: yaw-rate0.6rad/s, curvature0.25/m, lateral acceleration2m/s2. Not inferred from the future CSV and not attributed to Zhang-Fisac or a vehicle standard.",
+    "observed_heading": "Engineering measurement assumptions: body-yaw error10deg, velocity-heading error10deg, body/velocity alignment15deg. Measurement speed lower bound<=1m/s supplies no direction constraint.",
+    "observed_integration": "0.02s interval supports over32 normals. Each full continuous interval is enclosed; controls/trajectories are not sampled to define the set. A1e-6m guard is used; formal IEEE interval arithmetic is not claimed.",
+    "occluder_heading": "Default0rad heading error means fixed last measured direction. Sensitivity5,10,20deg. Below0.5m/s use measured body yaw. No arbitrary U-turn/route turn coverage is claimed.",
+    "occluder_cap": "Effective cap=max(configured22,measured speed+speed error); measurements are not clipped, cap widening appears in per-track audit metadata.",
+    "occluder_geometry": "Analytic support of progress interval and direction cone plus measured OBB, bounded lateral drift and position-error disk;64 outer halfplanes. Geometry guard1e-6m; no shrinking polygon repair or formal floating-point verification claim."
+  },
+  "external_context": [
+    {
+      "title": "市场监管总局 GB 17761—2024 主要技术内容问答",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/xwxcs/art/2025/art_c035a1dc43f7458694f27863280fb800.html",
+      "verified_on": "2026-11-20",
+      "supports": "Electric-bicycle maximum design-speed reference 25km/h; not a physical cap on a reconstructed accident target. Does not establish our size or acceleration bounds."
+    }
+  ],
+  "sensitivity_scope": "FRS geometry and causal-input replay only; no collision rate, passage-time advantage or main closed-loop outcome claimed.",
+  "limitations": [
+    "A finite declared family of straight crossing corridors is a spatial hypothesis, not complete arbitrary 2D cyclist intent coverage.",
+    "Unknown buildings/static obstacles are not provided by this map; map exterior is never certified empty.",
+    "Perfect class detection and the shared geometric occlusion rules are assumed; detector misses require an additional false-negative model.",
+    "Anonymous and identified occupancies may overlap; this is an enclosing union, not a count of actual targets.",
+    "A measured model-bound violation raises instead of clipping; revise/version assumptions before a main run.",
+    "Anonymous hidden targets still use V1 straight crossing corridors. Unifying anonymous/identified models and posterior association is a separate next stage, not claimed here.",
+    "No verified bicycle-specific drivable surface is available. All kinematically compatible map branches and unknown exterior are retained; no car-lane clipping is used.",
+    "Heading/turn limits are ODD engineering assumptions; a valid enclosure under them is not a universal guarantee for every real cyclist.",
+    "Recovery policy, A-star budgets and common entry have not been retuned or rerun for this model revision.",
+    "This revision uses a fixed observed motion direction while lost, with bounded lateral drift. It does not cover arbitrary turning or reverse motion; the original free-direction model covered a wider motion class.",
+    "No road-topology constraint or new sensor/free-space evidence is introduced. A genuinely compatible envelope covering the observer still makes the guaranteed visibility vanish.",
+    "This fixed-history geometric replay does not prove closed-loop passage; common entry and all methods must be rerun to evaluate performance."
+  ],
+  "frozen_before_heading_tube_validation": true,
+  "post_stage7_model_revision": true,
+  "sensitivity_variants": [
+    {
+      "name": "yaw_lower",
+      "motion_overrides": {
+        "maximum_yaw_rate_rad_s": 0.3
+      }
+    },
+    {
+      "name": "yaw_upper",
+      "motion_overrides": {
+        "maximum_yaw_rate_rad_s": 1.0
+      }
+    },
+    {
+      "name": "curvature_lower",
+      "motion_overrides": {
+        "maximum_curvature_per_m": 0.15
+      }
+    },
+    {
+      "name": "curvature_upper",
+      "motion_overrides": {
+        "maximum_curvature_per_m": 0.4
+      }
+    },
+    {
+      "name": "lateral_lower",
+      "motion_overrides": {
+        "maximum_lateral_acceleration_mps2": 1.0
+      }
+    },
+    {
+      "name": "lateral_upper",
+      "motion_overrides": {
+        "maximum_lateral_acceleration_mps2": 3.0
+      }
+    },
+    {
+      "name": "heading_lower",
+      "motion_overrides": {
+        "measured_velocity_heading_error_rad": 0.08726646259971647,
+        "measured_body_yaw_error_rad": 0.08726646259971647
+      }
+    },
+    {
+      "name": "heading_upper",
+      "motion_overrides": {
+        "measured_velocity_heading_error_rad": 0.3490658503988659,
+        "measured_body_yaw_error_rad": 0.3490658503988659
+      }
+    }
+  ],
+  "frozen_before_occluder_model_validation": true,
+  "revision_scope": "Only lost-vehicle occlusion prediction: fixed last observed motion heading, bounded longitudinal speed/acceleration/braking and lateral drift. No road graph, new free-space input, TTL deletion or recovery-policy changes.",
+  "occluder_sensitivity_variants": [
+    {
+      "name": "heading_5deg",
+      "overrides": {
+        "occluder_heading_error_rad": 0.08726646259971647
+      }
+    },
+    {
+      "name": "heading_10deg",
+      "overrides": {
+        "occluder_heading_error_rad": 0.17453292519943295
+      }
+    },
+    {
+      "name": "heading_20deg",
+      "overrides": {
+        "occluder_heading_error_rad": 0.3490658503988659
+      }
+    },
+    {
+      "name": "lateral_zero",
+      "overrides": {
+        "occluder_lateral_velocity_bound_mps": 0.0
+      }
+    },
+    {
+      "name": "lateral_wide",
+      "overrides": {
+        "occluder_lateral_velocity_bound_mps": 0.25
+      }
+    },
+    {
+      "name": "braking_lower",
+      "overrides": {
+        "occluder_maximum_deceleration_mps2": 2.5
+      }
+    },
+    {
+      "name": "braking_upper",
+      "overrides": {
+        "occluder_maximum_deceleration_mps2": 8.0
+      }
+    },
+    {
+      "name": "acceleration_lower",
+      "overrides": {
+        "occluder_maximum_acceleration_mps2": 1.5
+      }
+    },
+    {
+      "name": "acceleration_upper",
+      "overrides": {
+        "occluder_maximum_acceleration_mps2": 4.5
+      }
+    },
+    {
+      "name": "speed_error_zero",
+      "overrides": {
+        "occluder_measured_speed_error_mps": 0.0
+      }
+    },
+    {
+      "name": "speed_error_wide",
+      "overrides": {
+        "occluder_measured_speed_error_mps": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peerj-occlusion-planning"
+version = "1.0.0"
+description = "Two intersection scenarios with Proposed, EM and FRS planners"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "shapely>=2", "matplotlib", "commonroad-io"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true

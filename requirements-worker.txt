@@ -1,0 +1,6 @@
+numpy==2.1.3
+scipy==1.15.3
+shapely==2.1.1
+casadi==3.7.2
+numba
+osqp==1.1.1

@@ -1,0 +1,11 @@
+{
+  "scene": "scene2",
+  "method": "em",
+  "reference_speed_mps": 10.0,
+  "planning_period_s": 0.1,
+  "sensing_period_s": 0.04,
+  "control_step_s": 0.01,
+  "duration_s": 20.0,
+  "frs_search_horizon_s": 3.0,
+  "frs_search_step_s": 0.5
+}
